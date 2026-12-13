@@ -1,0 +1,29 @@
+configuration:
+  root_email:
+    name: Correo electrónico del administrador
+    description: Correo electrónico del administrador. Solo se utiliza durante el
+      primer inicio.
+  root_password:
+    name: Contraseña del administrador
+    description: Contraseña del administrador (de 8 a 128 caracteres, con letras
+      mayúsculas y minúsculas, números y caracteres especiales). Solo se utiliza
+      durante el primer inicio.
+  retention_days:
+    name: Retención (días)
+    description: Se eliminan los datos que superen este número de días de antigüedad.
+  log_level:
+    name: Nivel de registro
+    description: Nivel de detalle que OpenObserve incluye en el registro.
+  telemetry:
+    name: Telemetría
+    description: Enviar datos de uso anónimos a los desarrolladores de OpenObserve.
+  web_url:
+    name: URL web
+    description: URL de la interfaz web, utilizada en los enlaces de las alertas.
+  env_vars:
+    name: Configuración adicional
+    description: Otras opciones de configuración de OpenObserve mediante variables
+      de entorno ZO_*.
+network:
+  5080/tcp: Interfaz web, API HTTP y OTLP/HTTP
+  5081/tcp: OTLP/gRPC
