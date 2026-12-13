@@ -1,6 +1,6 @@
 name: "Syslog ASUS -> OpenObserve"
 description: "Puente Syslog (UDP/TCP) hacia OpenObserve configurable desde la interfaz"
-version: "1.0.3"
+version: "1.0.4"
 slug: "syslog_openobserve"
 url: "https://github.com/DIAZGZA/Syslog-ASUS---OpenObserve"
 init: false
