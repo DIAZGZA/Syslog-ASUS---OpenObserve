@@ -2,7 +2,7 @@ name: OpenObserve
 version: "0.2.2"
 slug: openobserve
 description: Observability backend for logs, metrics and traces via OpenTelemetry (OTLP)
-url: https://github.com/Sm0by/ha-addon-openobserve
+url: https://github.com/DIAZGZA/Syslog-ASUS---OpenObserve
 image: ghcr.io/sm0by/{arch}-openobserve
 arch:
   - aarch64
