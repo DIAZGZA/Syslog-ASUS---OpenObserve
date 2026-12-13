@@ -5,6 +5,7 @@ FROM debian:bookworm-slim
 RUN apt-get update && apt-get install -y --no-install-recommends \
     jq \
     ca-certificates \
+    libcurl4 \
     libssl3 \
     libsasl2-2 \
     libyaml-0-2 \
