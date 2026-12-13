@@ -6,7 +6,7 @@ The app runs OpenObserve in single-node mode. All data is stored in the app's ow
 
 ## Installation
 
-1. Add the repository `https://github.com/Sm0by/ha-addon-openobserve` under **Settings → Apps → App Store → ⋮ → Repositories**.
+1. Add the repository `https://github.com/DIAZGZA/Syslog-ASUS---OpenObserve` under **Settings → Apps → App Store → ⋮ → Repositories**.
 2. Install **OpenObserve**.
 3. Set `root_email` and `root_password` on the **Configuration** tab.
 4. Start the app and open the web interface (`http://<home-assistant>:5080/web/`).
