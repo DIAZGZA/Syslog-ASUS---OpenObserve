@@ -1,0 +1,30 @@
+name: "Syslog ASUS -> OpenObserve"
+description: "Puente Syslog (UDP/TCP) hacia OpenObserve configurable desde la interfaz"
+version: "1.0.0"
+slug: "syslog_openobserve"
+url: "https://github.com/DIAZGZA/Syslog-ASUS---OpenObserve"
+init: false
+arch:
+  - aarch64
+  - amd64
+host_network: true
+
+options:
+  parser: "asus-syslog"
+  port: 5140
+  mode: "udp"
+  openobserve_host: "192.168.50.126"
+  openobserve_port: 5080
+  nombre_stream: "asus_router"
+  http_user: ""
+  http_passwd: ""
+
+schema:
+  parser: str
+  port: port
+  mode: list(udp|tcp)
+  openobserve_host: str
+  openobserve_port: port
+  nombre_stream: str
+  http_user: str
+  http_passwd: password
