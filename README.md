@@ -1,3 +1,9 @@
+
+                   <img width="128" height="62" alt="logo" src="https://github.com/user-attachments/assets/aa2e922d-16e7-43d5-ad73-a2b647805af8" />
+
+
+
+
 # Syslog ASUS -> OpenObserve (Home Assistant Add-on)
 
 Este complemento (Add-on) para **Home Assistant OS** actúa como un puente ligero basado en **Fluent Bit** que recibe los registros del sistema (**Syslog** por UDP o TCP) de routers **ASUS** (compatible con firmware oficial Asuswrt y Asuswrt-Merlin) y los envía estructurados en formato JSON hacia una instancia de **OpenObserve**.
