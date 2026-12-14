@@ -1,5 +1,14 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/DIAZGZA/Syslog-ASUS---OpenObserve/main/syslog_openobserve/logo.png" alt="Logo" width="200">
+</p>
 
-                   <img width="128" height="62" alt="logo" src="https://github.com/user-attachments/assets/aa2e922d-16e7-43d5-ad73-a2b647805af8" />
+# Syslog ASUS -> OpenObserve (Home Assistant Add-on)
+
+<p align="center">
+  <a href="https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FDIAZGZA%2FSyslog-ASUS---OpenObserve">
+    <img src="https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg" alt="Abrir en Home Assistant">
+  </a>
+</p>
 
 
 
