@@ -1,0 +1,9 @@
+if bashio::config.true 'smtp_enabled'; then
+    export ZO_SMTP_ENABLED="true"
+    bashio::config.has_value 'smtp_host' && export ZO_SMTP_HOST="$(bashio::config 'smtp_host')"
+    bashio::config.has_value 'smtp_port' && export ZO_SMTP_PORT="$(bashio::config 'smtp_port')"
+    bashio::config.has_value 'smtp_user' && export ZO_SMTP_USER="$(bashio::config 'smtp_user')"
+    bashio::config.has_value 'smtp_password' && export ZO_SMTP_PASSWORD="$(bashio::config 'smtp_password')"
+    bashio::config.has_value 'smtp_from_email' && export ZO_SMTP_FROM_EMAIL="$(bashio::config 'smtp_from_email')"
+    bashio::config.has_value 'smtp_encryption' && export ZO_SMTP_ENCRYPTION="$(bashio::config 'smtp_encryption')"
+fi
