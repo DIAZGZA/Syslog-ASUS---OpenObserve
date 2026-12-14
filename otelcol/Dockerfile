@@ -9,7 +9,7 @@ ARG OCB_VERSION=0.153.0
 # ==============================================================================
 # Stage 1: build a custom OpenTelemetry Collector with OCB (incl. MQTT receiver)
 # ==============================================================================
-FROM golang:1.23-bookworm AS build
+FROM golang:1.25-bookworm AS build
 
 ARG OTELCOL_VERSION
 ARG OCB_VERSION
@@ -45,7 +45,7 @@ RUN --mount=type=cache,target=/go/pkg/mod \
 # ==============================================================================
 # Stage 1b: build the config-generation helper binary
 # ==============================================================================
-FROM golang:1.23-bookworm AS configgen
+FROM golang:1.25-bookworm AS configgen
 
 ARG BUILD_ARCH=amd64
 ENV CGO_ENABLED=0 \
