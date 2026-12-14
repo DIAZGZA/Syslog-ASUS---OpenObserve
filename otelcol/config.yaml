@@ -1,5 +1,5 @@
 name: OpenTelemetry Collector
-version: 0.4.9
+version: 0.5.0
 slug: otelcol
 description: Custom OpenTelemetry Collector with an MQTT receiver and multi-format export
 url: https://github.com/DIAZGZA/Syslog-ASUS---OpenObserve
@@ -42,7 +42,7 @@ options:
     interval: "30s"
   exporters:
     - type: debug
-  extra_config: ""
+  extra_config: {}
 schema:
   processors:
     batch:
