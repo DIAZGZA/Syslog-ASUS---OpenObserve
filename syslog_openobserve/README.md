@@ -1,4 +1,4 @@
-                                  ![Logo](https://raw.githubusercontent.com/DIAZGZA/Syslog-ASUS---OpenObserve/main/syslog_openobserve/logo.png)
+![Logo](https://raw.githubusercontent.com/DIAZGZA/Syslog-ASUS---OpenObserve/main/syslog_openobserve/logo.png)
 
 # Syslog ASUS -> OpenObserve (Home Assistant Add-on)
 
