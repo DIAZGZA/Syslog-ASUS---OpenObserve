@@ -1,0 +1,33 @@
+name: OpenObserve Enterprise
+version: "0.2.4"
+slug: openobserve
+description: Observability backend for logs, metrics and traces via OpenTelemetry (OTLP) - Enterprise Edition
+url: https://github.com/DIAZGZA/Ha-Addon-openobserve-enterprise
+arch:
+  - aarch64
+  - amd64
+init: false
+startup: services
+# Stop the app during backups so the SQLite metadata and WAL files are consistent
+backup: cold
+ports:
+  5080/tcp: 5080
+  5081/tcp: 5081
+webui: "http://[HOST]:[PORT:5080]/web/"
+options:
+  root_email: ""
+  root_password: ""
+  retention_days: 30
+  log_level: info
+  telemetry: false
+  env_vars: []
+schema:
+  root_email: str
+  root_password: password
+  retention_days: int(3,3650)
+  log_level: list(error|warn|info|debug|trace)
+  telemetry: bool
+  web_url: url?
+  env_vars:
+    - name: match(^ZO_[A-Z0-9_]+$)
+      value: str
