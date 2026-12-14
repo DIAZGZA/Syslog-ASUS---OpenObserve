@@ -36,4 +36,4 @@ providers:
   - gomod: go.opentelemetry.io/collector/confmap/provider/yamlprovider v1.59.0
 
 replaces:
-  - github.com/local/mqttreceiver => ./components/mqttreceiver
+  - github.com/local/mqttreceiver => /src/components/mqttreceiver
