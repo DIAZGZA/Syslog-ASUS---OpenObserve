@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="logo.png" alt="Logo" width="400">
+</p>
+
 # Complemento de Home Assistant: OpenTelemetry Collector
 
 Una distribución personalizada de [OpenTelemetry Collector](https://opentelemetry.io) que incluye receptores nativos para **MQTT**, **SNMP (v2c)** y **OTLP**, diseñada para enviar métricas, logs y trazas hacia **OpenObserve Enterprise** u otros destinos. La configuración se gestiona íntegramente desde las opciones del complemento en Home Assistant; los cambios surten efecto tras pulsar **Guardar** y **Reiniciar**.
