@@ -4,11 +4,6 @@
 
 # Syslog ASUS -> OpenObserve (Home Assistant Add-on)
 
-<p align="center">
-  <a href="https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FDIAZGZA%2FSyslog-ASUS---OpenObserve">
-    <img src="https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg" alt="Abrir en Home Assistant">
-  </a>
-</p>
 
 
 
@@ -33,12 +28,14 @@ Ejecuta el contenedor en modo `host_network: true`, lo que permite abrir el puer
 
 ### Método 1: Instalación automática mediante repositorio (Recomendado)
 
-1. En Home Assistant, ve a **Ajustes** -> **Complementos** -> **Tienda de complementos**.
-2. Pulsa el menú de tres puntos (`⋮`) en la esquina superior derecha y selecciona **Repositorios**.
-3. Pega la URL de este repositorio y pulsa **Añadir**:
-   ```text
-   https://github.com
-   ```
+
+<p align="center">
+  <a href="https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FDIAZGZA%2FSyslog-ASUS---OpenObserve">
+    <img src="https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg" alt="Abrir en Home Assistant">
+  </a>
+</p>
+
+
 4. Cierra la ventana de repositorios, busca **Syslog ASUS -> OpenObserve** en la tienda y pulsa **Instalar**.
 
 ### Método 2: Instalación manual (Complemento local)
