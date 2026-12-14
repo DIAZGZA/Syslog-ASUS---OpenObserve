@@ -3,8 +3,8 @@
 # Global build args. ARGs used in a FROM must be declared before the first FROM.
 # ==============================================================================
 ARG BUILD_FROM
-ARG OTELCOL_VERSION=0.153.0
-ARG OCB_VERSION=0.153.0
+ARG OTELCOL_VERSION=0.155.0
+ARG OCB_VERSION=0.155.0
 
 # ==============================================================================
 # Stage 1: build a custom OpenTelemetry Collector with OCB (incl. MQTT receiver)
@@ -114,4 +114,3 @@ HEALTHCHECK --interval=30s --timeout=3s --start-period=60s \
     CMD curl -f http://127.0.0.1:13133/ || exit 1
 
 CMD ["/usr/bin/run.sh"]
-#CMD ["/usr/bin/otelcol", "--config", "/etc/otelcol/config.yaml"]
