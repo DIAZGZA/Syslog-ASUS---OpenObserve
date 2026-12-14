@@ -16,7 +16,13 @@ Este repositorio unifica dos complementos (*Add-ons*) diseñados para trabajar d
 
 ## Instalación rápida del repositorio
 
-[![Añadir repositorio a Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://home-assistant.io)
+
+<p align="center">
+  <a href="https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FDIAZGZA%2FSyslog-ASUS---OpenObserve">
+    <img src="https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg" alt="Abrir en Home Assistant">
+  </a>
+</p>
+
 
 ### Instalación manual
 
