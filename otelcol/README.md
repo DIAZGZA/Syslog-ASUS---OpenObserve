@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="logo.png" alt="Logo" width="400">
+</p>
+
 # Complemento OpenTelemetry Collector para Home Assistant
 
 [![Añadir repositorio a Home Assistant](https://home-assistant.io)](https://home-assistant.io)
