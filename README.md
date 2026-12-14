@@ -118,7 +118,9 @@ El código de empaquetado de este complemento para Home Assistant se distribuye 
 ---
 
 
+## 3. Complemento de Home Assistant: OpenTelemetry Collector
 
+Una distribución personalizada de [OpenTelemetry Collector](https://opentelemetry.io) que incluye receptores nativos para **MQTT**, **SNMP (v2c)** y **OTLP**, diseñada para enviar métricas, logs y trazas hacia **OpenObserve Enterprise** u otros destinos. La configuración se gestiona íntegramente desde las opciones del complemento en Home Assistant; los cambios surten efecto tras pulsar **Guardar** y **Reiniciar**.
 
 
 
@@ -127,7 +129,7 @@ El código de empaquetado de este complemento para Home Assistant se distribuye 
 </p>
 
 
-## 3. Complemento: Syslog ASUS -> OpenObserve
+## 4. Complemento: Syslog ASUS -> OpenObserve
 
 Puente basado en Fluent Bit que escucha directamente en la red del host (`host_network: true`) para evitar problemas de redirección UDP en Docker y facilita toda la configuración desde la pestaña gráfica del add-on.
 
