@@ -19,9 +19,12 @@ exporters:
 
 extensions:
   health_check:
-    endpoint: 127.0.0.1:13133
+    endpoint: 0.0.0.0:13133
 
 service:
+  telemetry:
+    metrics:
+      address: 0.0.0.0:8888
   extensions: [health_check]
   pipelines:
     metrics/internal:

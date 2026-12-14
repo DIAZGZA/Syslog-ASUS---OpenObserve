@@ -4,13 +4,15 @@
 # ==============================================================================
 ARG BUILD_FROM
 ARG OTELCOL_VERSION=0.153.0
+ARG OCB_VERSION=0.153.0
 
 # ==============================================================================
 # Stage 1: build a custom OpenTelemetry Collector with OCB (incl. MQTT receiver)
 # ==============================================================================
-FROM golang:1.26-bookworm AS build
+FROM golang:1.23-bookworm AS build
 
 ARG OTELCOL_VERSION
+ARG OCB_VERSION
 ARG BUILD_ARCH=amd64
 
 ENV CGO_ENABLED=0 \
@@ -19,7 +21,7 @@ ENV CGO_ENABLED=0 \
 # Install the OpenTelemetry Collector Builder pinned to the target version.
 RUN --mount=type=cache,target=/go/pkg/mod \
     --mount=type=cache,target=/root/.cache/go-build \
-    go install "go.opentelemetry.io/collector/cmd/builder@v${OTELCOL_VERSION}"
+    go install "go.opentelemetry.io/collector/cmd/builder@v${OCB_VERSION}"
 
 WORKDIR /src
 COPY builder-config.yaml ./builder-config.yaml
@@ -38,12 +40,12 @@ RUN --mount=type=cache,target=/go/pkg/mod \
       *) echo "unsupported BUILD_ARCH=${BUILD_ARCH}" >&2; exit 1 ;; \
     esac; \
     "$(go env GOPATH)/bin/builder" --config=builder-config.yaml; \
-    test -x /src/_build/otelcol-ha
+    test -x /src/_build/otelcol-ha || test -x /src/_build/otelcol-ha_linux_${GOARCH}
 
 # ==============================================================================
 # Stage 1b: build the config-generation helper binary
 # ==============================================================================
-FROM golang:1.26-bookworm AS configgen
+FROM golang:1.23-bookworm AS configgen
 
 ARG BUILD_ARCH=amd64
 ENV CGO_ENABLED=0 \
@@ -92,6 +94,7 @@ RUN apt-get update \
 COPY rootfs /
 COPY --from=build /src/_build/otelcol-ha /usr/bin/otelcol
 COPY --from=configgen /out/otelcol-config /usr/bin/otelcol-config
+RUN chmod +x /usr/bin/otelcol /usr/bin/otelcol-config /usr/bin/run.sh
 
 LABEL \
     io.hass.name="${BUILD_NAME}" \
@@ -107,5 +110,8 @@ LABEL \
     org.opencontainers.image.revision="${BUILD_REF}" \
     org.opencontainers.image.version="${BUILD_VERSION}"
 
-HEALTHCHECK --interval=30s --timeout=3s --start-period=30s \
+HEALTHCHECK --interval=30s --timeout=3s --start-period=60s \
     CMD curl -f http://127.0.0.1:13133/ || exit 1
+
+CMD ["/usr/bin/run.sh"]
+#CMD ["/usr/bin/otelcol", "--config", "/etc/otelcol/config.yaml"]

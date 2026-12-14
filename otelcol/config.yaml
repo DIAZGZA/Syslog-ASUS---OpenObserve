@@ -11,18 +11,21 @@ arch:
 ports:
   4317/tcp: 4317
   4318/tcp: 4318
-  8889/tcp: null
+  8889/tcp: 8889
+  13133/tcp: 13133
 ports_description:
   4317/tcp: OTLP/gRPC receiver
   4318/tcp: OTLP/HTTP receiver
   8889/tcp: Prometheus exporter (optional)
+  13133/tcp: Health check endpoint
 map:
-  - homeassistant_config:rw
-  - share:rw
+  - homeassistant_config:ro
+  - share:ro
 options:
   log_level: info
   processors:
-    batch: {}
+    batch:
+      timeout: "10s"
   mqtt:
     broker: ""
     port: 1883
@@ -55,8 +58,7 @@ schema:
   exporters:
     - type: list(otlp|otlphttp|prometheus|file|clickhouse|debug)
       endpoint: str?
-      headers:
-        - str?
+      headers: list(str)?
       database: str?
       username: str?
       password: password?
