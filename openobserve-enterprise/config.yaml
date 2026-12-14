@@ -1,5 +1,5 @@
 name: OpenObserve Enterprise
-version: "0.2.4"
+version: "0.2.6"
 slug: openobserve
 description: Observability backend for logs, metrics and traces via OpenTelemetry (OTLP) - Enterprise Edition
 url: "https://github.com/DIAZGZA/Syslog-ASUS---OpenObserve"
@@ -20,6 +20,13 @@ options:
   retention_days: 30
   log_level: info
   telemetry: false
+  smtp_enabled: false
+  smtp_host: ""
+  smtp_port: 587
+  smtp_user: ""
+  smtp_password: ""
+  smtp_from_email: ""
+  smtp_encryption: starttls
   env_vars: []
 schema:
   root_email: str
@@ -28,6 +35,13 @@ schema:
   log_level: list(error|warn|info|debug|trace)
   telemetry: bool
   web_url: url?
+  smtp_enabled: bool
+  smtp_host: str?
+  smtp_port: int(1,65535)?
+  smtp_user: str?
+  smtp_password: password?
+  smtp_from_email: email?
+  smtp_encryption: list(starttls|tls|none)?
   env_vars:
     - name: match(^ZO_[A-Z0-9_]+$)
       value: str
