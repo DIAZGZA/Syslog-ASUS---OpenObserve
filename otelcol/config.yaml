@@ -1,5 +1,5 @@
 name: OpenTelemetry Collector
-version: 0.4.4
+version: 0.4.3
 slug: otelcol
 description: Custom OpenTelemetry Collector with an MQTT receiver and multi-format export
 url: https://github.com/DIAZGZA/Syslog-ASUS---OpenObserve
@@ -34,6 +34,12 @@ options:
     tls: false
     signal: metrics
     topics: []
+  snmp:
+    enabled: false
+    host: "192.168.1.1"
+    port: 161
+    community: "public"
+    interval: "30s"
   exporters:
     - type: debug
   extra_config: ""
@@ -55,6 +61,12 @@ schema:
     signal: list(metrics|logs)?
     topics:
       - str
+  snmp:
+    enabled: bool?
+    host: str?
+    port: int(1,65535)?
+    community: password?
+    interval: str?
   exporters:
     - type: list(otlp|otlphttp|prometheus|file|clickhouse|debug)
       endpoint: str?
