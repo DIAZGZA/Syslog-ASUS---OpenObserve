@@ -120,9 +120,58 @@ El código de empaquetado de este complemento para Home Assistant se distribuye 
 
 ## 3. Complemento de Home Assistant: OpenTelemetry Collector
 
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/DIAZGZA/Syslog-ASUS---OpenObserve/main/otelcol/logo.png" alt="Logo" width="400">
+</p>
+
+
+
+
 Una distribución personalizada de [OpenTelemetry Collector](https://opentelemetry.io) que incluye receptores nativos para **MQTT**, **SNMP (v2c)** y **OTLP**, diseñada para enviar métricas, logs y trazas hacia **OpenObserve Enterprise** u otros destinos. La configuración se gestiona íntegramente desde las opciones del complemento en Home Assistant; los cambios surten efecto tras pulsar **Guardar** y **Reiniciar**.
 
 
+
+## Cómo funciona la configuración
+
+Al arrancar, el complemento transforma tus opciones de la interfaz gráfica en archivos de configuración YAML y los fusiona en cuatro capas ordenadas (la última tiene prioridad sobre las anteriores):
+
+1. `selfmonitoring.yaml` — Pipeline interno estático para autocomprobación (*health check*).
+2. `otelcol-generated.yaml` — Configuración generada automáticamente a partir de tus opciones de **MQTT** y **Exportadores**.
+3. `otelcol-snmp.yaml` — Configuración opcional generada desde el panel visual de **SNMP** (si está activado).
+4. `otelcol-override.yaml` — Tu bloque opcional de **Configuración avanzada (`extra_config`)**, que se fusiona al final y sobrescribe o amplía cualquier ajuste previo.
+
+> **Nota:** Los cambios se aplican al reiniciar el complemento (no hay recarga en caliente). Edita las opciones, pulsa **Guardar** y luego **Reiniciar**.
+
+### 3.1 `snmp` (Receptor SNMP para Routers / Switches)
+
+Consulta periódicamente métricas de red mediante **SNMP v2c** y las envía automáticamente al primer exportador configurado (por ejemplo, `otlphttp/0` hacia OpenObserve).
+
+| Clave | Tipo | Por defecto | Descripción |
+| :--- | :--- | :--- | :--- |
+| `enabled` | bool | `false` | Activa o desactiva las consultas SNMP periódicas. |
+| `host` | string | `"192.168.1.1"` | Dirección IP del router ASUS, switch o dispositivo SNMP. |
+| `port` | int | `161` | Puerto UDP del agente SNMP en el equipo destino. |
+| `community` | password | `"public"` | Cadena de comunidad de lectura SNMP v2c. |
+| `interval` | string | `"30s"` | Intervalo entre consultas (ej. `15s`, `30s`, `1m`). |
+
+#### Métricas recopiladas automáticamente por SNMP:
+Cuando activas `snmp.enabled: true`, el colector extrae y etiqueta por interfaz (`interface_name`) las siguientes métricas:
+* `asus.system.uptime` — Tiempo encendido del dispositivo (en centésimas de segundo).
+* `asus.interface.rx.bytes` — Tráfico acumulado de entrada (Bytes recibidos por puerto/interfaz).
+* `asus.interface.tx.bytes` — Tráfico acumulado de salida (Bytes enviados por puerto/interfaz).
+* `asus.interface.status` — Estado operativo de cada interfaz (`1 = Up`, `2 = Down`).
+
+*(Si deseas añadir OIDs adicionales como CPU, RAM o temperatura, puedes ampliarlos usando el campo `extra_config`).*
+
+
+## Características y limitaciones técnicas
+
+* **Compilación local:** Al instalar o actualizar este complemento, Home Assistant compila localmente el binario `otelcol` en Go incluyendo los componentes oficiales y el receptor MQTT personalizado. La primera instalación puede tardar varios minutos.
+* **Aplicación tras reinicio:** Cualquier cambio en las opciones requiere guardar y reiniciar el complemento.
+* **Arquitecturas soportadas:** `amd64` (x86_64) y `aarch64` (ARM64 / Raspberry Pi).
+
+* 
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/DIAZGZA/Syslog-ASUS---OpenObserve/main/syslog_openobserve/logo.png" alt="Logo" width="400">
