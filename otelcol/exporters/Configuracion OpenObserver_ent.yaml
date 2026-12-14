@@ -1,0 +1,8 @@
+exporters:
+  - type: otlphttp
+    endpoint: "http://local-openobserve:5080/api/default"
+    headers:
+      Authorization: "Basic TU_TOKEN_BASE64_DE_OPENOBSERVE"
+      stream-name: "default"
+    tls:
+      insecure: true

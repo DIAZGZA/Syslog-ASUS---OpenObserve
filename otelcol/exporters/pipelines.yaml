@@ -1,0 +1,19 @@
+pipelines:
+  logs:
+    receivers:
+      - otlp
+      - mqtt
+    exporters:
+      - otlphttp/0
+  metrics:
+    receivers:
+      - otlp
+      - mqtt
+    exporters:
+      - otlphttp/0
+  traces:
+    receivers:
+      - otlp
+    exporters:
+      - otlphttp/0
+    
