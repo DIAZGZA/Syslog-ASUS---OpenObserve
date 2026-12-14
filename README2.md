@@ -40,6 +40,11 @@ Despliega un nodo local de [OpenObserve](https://github.com/openobserve/openobse
 
 ---
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/DIAZGZA/Syslog-ASUS---OpenObserve/main/syslog_openobserve/logo.png" alt="Logo" width="400">
+</p>
+
+
 ## 2. Complemento: Syslog ASUS -> OpenObserve
 
 Puente basado en Fluent Bit que escucha directamente en la red del host (`host_network: true`) para evitar problemas de redirección UDP en Docker y facilita toda la configuración desde la pestaña gráfica del add-on.
