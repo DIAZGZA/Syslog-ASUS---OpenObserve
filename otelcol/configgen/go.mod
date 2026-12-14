@@ -1,4 +1,4 @@
-module github.com/jordan-simonovski/ha-otelcol/otelcol/configgen
+module github.com/DIAZGZA/Syslog-ASUS---OpenObserve/otelcol/configgen
 
 go 1.23.0
 

@@ -10,11 +10,12 @@ const (
 	defaultMQTTClientID   = "otelcol-ha"
 	defaultFileExportPath = "/share/otelcol/telemetry.json"
 	defaultPromEndpoint   = "0.0.0.0:8889"
+	defaultSNMPPort       = 161
+	defaultSNMPCommunity  = "public"
+	defaultSNMPInterval   = "30s"
 )
 
-// Config is the generated middle layer. yaml.v3 marshals struct fields in
-// declaration order; map keys are emitted sorted. Order is cosmetic -- the
-// collector does not care -- and golden tests pin whatever the marshaler emits.
+// Config is the generated middle layer.
 type Config struct {
 	Receivers  map[string]any `yaml:"receivers"`
 	Processors map[string]any `yaml:"processors"`
@@ -26,6 +27,15 @@ type Config struct {
 type Service struct {
 	Extensions []string            `yaml:"extensions,flow"`
 	Pipelines  map[string]Pipeline `yaml:"pipelines"`
+	Telemetry  *Telemetry          `yaml:"telemetry,omitempty"`
+}
+
+type Telemetry struct {
+	Metrics TelemetryMetrics `yaml:"metrics"`
+}
+
+type TelemetryMetrics struct {
+	Address string `yaml:"address"`
 }
 
 type Pipeline struct {
@@ -58,13 +68,17 @@ type mqttReceiver struct {
 	Topics   []string `yaml:"topics"`
 }
 
+type snmpReceiver struct {
+	Endpoint           string `yaml:"endpoint"`
+	CollectionInterval string `yaml:"collection_interval,omitempty"`
+}
+
 type memoryLimiter struct {
 	CheckInterval        string `yaml:"check_interval"`
 	LimitPercentage      int    `yaml:"limit_percentage"`
 	SpikeLimitPercentage int    `yaml:"spike_limit_percentage"`
 }
 
-// batchProcessor with all fields unset marshals to "{}".
 type batchProcessor struct {
 	Timeout       string `yaml:"timeout,omitempty"`
 	SendBatchSize *int   `yaml:"send_batch_size,omitempty"`
@@ -97,8 +111,6 @@ type debugExporter struct {
 	Verbosity string `yaml:"verbosity"`
 }
 
-// buildConfig applies the same rules the bash run script used. The []string is
-// diagnostic warnings for stderr; building never fails.
 func buildConfig(o *Options) (*Config, []string) {
 	var warnings []string
 
@@ -148,6 +160,35 @@ func buildConfig(o *Options) (*Config, []string) {
 		warnings = append(warnings, fmt.Sprintf("MQTT receiver enabled for broker %s", m.Broker))
 	} else {
 		warnings = append(warnings, "MQTT receiver disabled (no broker configured)")
+	}
+
+	snmpEnabled := false
+	if o.SNMP != nil && o.SNMP.Enabled {
+		snmpEnabled = true
+		s := o.SNMP
+		host := s.Host
+		if host == "" {
+			host = "192.168.1.1"
+		}
+		port := defaultSNMPPort
+		if s.Port != nil && *s.Port > 0 {
+			port = *s.Port
+		}
+		community := s.Community
+		if community == "" {
+			community = defaultSNMPCommunity
+		}
+		interval := s.Interval
+		if interval == "" {
+			interval = defaultSNMPInterval
+		}
+		receivers["snmp"] = snmpReceiver{
+			Endpoint:           fmt.Sprintf("udp://%s:%d", host, port),
+			CollectionInterval: interval,
+		}
+		warnings = append(warnings, fmt.Sprintf("SNMP receiver enabled for %s:%d (community=%s)", host, port, community))
+	} else {
+		warnings = append(warnings, "SNMP receiver disabled")
 	}
 
 	processors := map[string]any{
@@ -233,8 +274,9 @@ func buildConfig(o *Options) (*Config, []string) {
 	}
 
 	extensions := map[string]any{
-		"pprof":  endpointHolder{Endpoint: "127.0.0.1:1777"},
-		"zpages": endpointHolder{Endpoint: "127.0.0.1:55679"},
+		"health_check": endpointHolder{Endpoint: "0.0.0.0:13133"},
+		"pprof":        endpointHolder{Endpoint: "127.0.0.1:1777"},
+		"zpages":       endpointHolder{Endpoint: "127.0.0.1:55679"},
 	}
 
 	pipelines := map[string]Pipeline{}
@@ -257,7 +299,10 @@ func buildConfig(o *Options) (*Config, []string) {
 	if len(metricExporters) > 0 {
 		metricsReceivers := []string{"otlp"}
 		if mqttEnabled && mqttSignal == "metrics" {
-			metricsReceivers = []string{"otlp", "mqtt"}
+			metricsReceivers = append(metricsReceivers, "mqtt")
+		}
+		if snmpEnabled {
+			metricsReceivers = append(metricsReceivers, "snmp")
 		}
 		pipelines["metrics"] = Pipeline{
 			Receivers:  metricsReceivers,
@@ -274,6 +319,9 @@ func buildConfig(o *Options) (*Config, []string) {
 		Service: Service{
 			Extensions: []string{"health_check", "pprof", "zpages"},
 			Pipelines:  pipelines,
+			Telemetry: &Telemetry{
+				Metrics: TelemetryMetrics{Address: "0.0.0.0:8888"},
+			},
 		},
 	}, warnings
 }
@@ -289,9 +337,6 @@ func buildBatch(b *BatchOpt) batchProcessor {
 	}
 }
 
-// parseHeaders turns ["k=v", ...] into a map. Entries without "=" or with an
-// empty key are dropped. Returns nil when nothing valid remains so the field is
-// omitted.
 func parseHeaders(hs []string) map[string]string {
 	m := make(map[string]string, len(hs))
 	for _, h := range hs {

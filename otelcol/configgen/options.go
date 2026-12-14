@@ -13,6 +13,7 @@ type Options struct {
 	LogLevel    string        `json:"log_level"`
 	Processors  ProcessorsOpt `json:"processors"`
 	MQTT        *MQTTOpt      `json:"mqtt"`
+	SNMP        *SNMPOpt      `json:"snmp"`
 	Exporters   []ExporterOpt `json:"exporters"`
 	ExtraConfig string        `json:"extra_config"`
 }
@@ -37,6 +38,14 @@ type MQTTOpt struct {
 	TLS      bool     `json:"tls"`
 	Signal   string   `json:"signal"`
 	Topics   []string `json:"topics"`
+}
+
+type SNMPOpt struct {
+	Enabled   bool   `json:"enabled"`
+	Host      string `json:"host"`
+	Port      *int   `json:"port"`
+	Community string `json:"community"`
+	Interval  string `json:"interval"`
 }
 
 type ExporterOpt struct {
