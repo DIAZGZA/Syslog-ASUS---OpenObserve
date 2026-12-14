@@ -1,5 +1,5 @@
 name: OpenObserve Enterprise
-version: "0.2.6"
+version: "0.2.7"
 slug: openobserve
 description: Observability backend for logs, metrics and traces via OpenTelemetry (OTLP) - Enterprise Edition
 url: "https://github.com/DIAZGZA/Syslog-ASUS---OpenObserve"
