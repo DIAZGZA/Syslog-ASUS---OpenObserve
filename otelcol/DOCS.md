@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="logo.png" alt="Logo" width="400">
+  <img src="icon.png" alt="Logo" width="400">
 </p>
 
 # Complemento de Home Assistant: OpenTelemetry Collector
