@@ -2,7 +2,7 @@ name: OpenObserve Enterprise
 version: "0.2.4"
 slug: openobserve
 description: Observability backend for logs, metrics and traces via OpenTelemetry (OTLP) - Enterprise Edition
-url: https://github.com/DIAZGZA/Ha-Addon-openobserve-enterprise
+url: "https://github.com/DIAZGZA/Syslog-ASUS---OpenObserve"
 arch:
   - aarch64
   - amd64
