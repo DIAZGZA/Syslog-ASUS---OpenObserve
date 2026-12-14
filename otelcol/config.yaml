@@ -42,7 +42,7 @@ options:
     interval: "30s"
   exporters:
     - type: debug
-  extra_config: {}
+  extra_config: ""
 schema:
   processors:
     batch:
@@ -76,6 +76,4 @@ schema:
       password: password?
       ttl: str?
       timeout: str?
-  extra_config:
-    receivers: dict?
-    service: dict?
+  extra_config: str?
