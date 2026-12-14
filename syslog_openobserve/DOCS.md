@@ -1,3 +1,8 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/DIAZGZA/Syslog-ASUS---OpenObserve/main/syslog_openobserve/logo.png" alt="Logo" width="200">
+</p>
+
+
 # Documentación: Syslog ASUS -> OpenObserve
 
 Este complemento permite recibir los mensajes **Syslog** (UDP o TCP) enviados por tu router **ASUS** y reenviarlos en tiempo real a tu servidor **OpenObserve**.
