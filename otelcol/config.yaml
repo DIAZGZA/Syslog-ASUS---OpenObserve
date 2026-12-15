@@ -1,5 +1,5 @@
 name: OpenTelemetry Collector
-version: 0.5.0
+version: 0.5.2
 slug: otelcol
 description: Custom OpenTelemetry Collector with an MQTT receiver and multi-format export
 url: https://github.com/DIAZGZA/Syslog-ASUS---OpenObserve
@@ -20,7 +20,7 @@ ports_description:
   13133/tcp: Health check endpoint
 map:
   - homeassistant_config:ro
-  - share:ro
+  - share:rw
 options:
   log_level: info
   processors:
@@ -42,7 +42,6 @@ options:
     interval: "30s"
   exporters:
     - type: debug
-  extra_config: ""
 schema:
   processors:
     batch:
@@ -76,4 +75,3 @@ schema:
       password: password?
       ttl: str?
       timeout: str?
-  extra_config: str?
