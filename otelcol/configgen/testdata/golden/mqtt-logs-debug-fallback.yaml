@@ -25,6 +25,8 @@ exporters:
     prometheus/0:
         endpoint: 0.0.0.0:8889
 extensions:
+    health_check:
+        endpoint: 0.0.0.0:13133
     pprof:
         endpoint: 127.0.0.1:1777
     zpages:
@@ -44,3 +46,6 @@ service:
             receivers: [otlp]
             processors: [memory_limiter, batch]
             exporters: [debug]
+    telemetry:
+        metrics:
+            address: 0.0.0.0:8888

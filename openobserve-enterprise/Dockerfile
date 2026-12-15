@@ -43,7 +43,7 @@ LABEL \
     io.hass.type="app" \
     io.hass.arch="${BUILD_ARCH}" \
     io.hass.version="${BUILD_VERSION}" \
-    org.opencontainers.image.source="https://github.com/DIAZGZA/Ha-Addon-openobserve-enterprise" \
+    org.opencontainers.image.source="https://github.com/DIAZGZA/Syslog-ASUS---OpenObserve" \
     org.opencontainers.image.version="${BUILD_VERSION}" \
     org.openobserve.version="${OPENOBSERVE_VERSION}"
 

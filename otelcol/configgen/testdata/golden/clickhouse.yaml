@@ -20,6 +20,8 @@ exporters:
         ttl: 72h
         timeout: 10s
 extensions:
+    health_check:
+        endpoint: 0.0.0.0:13133
     pprof:
         endpoint: 127.0.0.1:1777
     zpages:
@@ -39,3 +41,6 @@ service:
             receivers: [otlp]
             processors: [memory_limiter, batch]
             exporters: [clickhouse/0]
+    telemetry:
+        metrics:
+            address: 0.0.0.0:8888
