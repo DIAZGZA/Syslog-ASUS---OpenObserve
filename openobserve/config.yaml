@@ -1,6 +1,6 @@
 name: OpenObserve
 version: "0.2.2"
-slug: openobserve
+slug: openobserve-community
 description: Observability backend for logs, metrics and traces via OpenTelemetry (OTLP)
 url: https://github.com/DIAZGZA/Syslog-ASUS---OpenObserve
 image: ghcr.io/sm0by/{arch}-openobserve
@@ -32,3 +32,4 @@ schema:
   env_vars:
     - name: match(^ZO_[A-Z0-9_]+$)
       value: str
+
