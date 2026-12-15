@@ -15,7 +15,6 @@ type Options struct {
 	MQTT        *MQTTOpt      `json:"mqtt"`
 	SNMP        *SNMPOpt      `json:"snmp"`
 	Exporters   []ExporterOpt `json:"exporters"`
-	ExtraConfig string        `json:"extra_config"`
 }
 
 type ProcessorsOpt struct {
