@@ -2,7 +2,7 @@
 # ==============================================================================
 # Global build args. ARGs used in a FROM must be declared before the first FROM.
 # ==============================================================================
-ARG BUILD_FROM
+ARG BUILD_FROM=ghcr.io/hassio-addons/debian-base:9.1.0
 ARG OTELCOL_VERSION=0.155.0
 ARG OCB_VERSION=0.155.0
 
@@ -74,7 +74,6 @@ RUN --mount=type=cache,target=/go/pkg/mod \
 # ==============================================================================
 # Stage 2: runtime image on the Home Assistant Debian base
 # ==============================================================================
-# hadolint ignore=DL3006
 FROM ${BUILD_FROM}
 
 ARG BUILD_ARCH
@@ -86,7 +85,6 @@ ARG BUILD_REPOSITORY
 ARG BUILD_VERSION
 
 # curl is needed for the container health check.
-# hadolint ignore=DL3008
 RUN apt-get update \
     && apt-get install -y --no-install-recommends curl \
     && rm -rf /var/lib/apt/lists/*
