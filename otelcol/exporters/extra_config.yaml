@@ -2,3 +2,66 @@
 # Copy this file to /share/otelcol/extra_config.yaml and replace this mapping
 # with top-level receivers, processors, exporters, extensions or service sections.
 {}
+receivers:
+  snmp/asus:
+    collection_interval: 30s
+    endpoint: udp://192.168.0.254:161
+    version: v2c
+    community: torreblanca50
+    resource_attributes:
+      device.name:
+        scalar_oid: "1.3.6.1.2.1.1.5.0"
+    attributes:
+      interface_name:
+        oid: "1.3.6.1.2.1.2.2.1.2"
+        indexed_value_prefix: ""
+    metrics:
+      asus.system.uptime:
+        unit: "1"
+        gauge:
+          value_type: int
+        scalar_oids:
+          - oid: "1.3.6.1.2.1.1.3.0"
+      asus.interface.rx.bytes:
+        unit: "By"
+        sum:
+          aggregation: cumulative
+          monotonic: true
+          value_type: int
+        column_oids:
+          - oid: "1.3.6.1.2.1.2.2.1.10"
+            attributes:
+              - name: interface_name
+      asus.interface.tx.bytes:
+        unit: "By"
+        sum:
+          aggregation: cumulative
+          monotonic: true
+          value_type: int
+        column_oids:
+          - oid: "1.3.6.1.2.1.2.2.1.16"
+            attributes:
+              - name: interface_name
+      asus.interface.status:
+        unit: "1"
+        gauge:
+          value_type: int
+        column_oids:
+          - oid: "1.3.6.1.2.1.2.2.1.8"
+            attributes:
+              - name: interface_name
+
+service:
+  telemetry:
+    metrics:
+      readers:
+        - pull:
+            exporter:
+              prometheus:
+                host: "0.0.0.0"
+                port: 8888
+  pipelines:
+    metrics:
+      receivers: [otlp, snmp/asus]
+      processors: [memory_limiter, batch]
+      exporters: [otlphttp/0]
