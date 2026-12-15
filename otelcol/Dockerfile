@@ -92,7 +92,7 @@ RUN apt-get update \
 COPY rootfs /
 COPY --from=build /src/_build/otelcol-ha /usr/bin/otelcol
 COPY --from=configgen /out/otelcol-config /usr/bin/otelcol-config
-RUN chmod +x /usr/bin/otelcol /usr/bin/otelcol-config /usr/bin/run.sh
+RUN chmod +x /usr/bin/otelcol /usr/bin/otelcol-config /etc/services.d/otelcol/run
 
 LABEL \
     io.hass.name="${BUILD_NAME}" \
@@ -111,4 +111,4 @@ LABEL \
 HEALTHCHECK --interval=30s --timeout=3s --start-period=60s \
     CMD curl -f http://127.0.0.1:13133/ || exit 1
 
-CMD ["/usr/bin/run.sh"]
+CMD ["/etc/services.d/otelcol/run"]
