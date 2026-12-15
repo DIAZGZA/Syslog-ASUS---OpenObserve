@@ -1,8 +1,9 @@
-#!/usr/bin/with-contenv bashio
+#!/bin/sh
 set -e
 
-# Genera la configuración redirigiendo stdout al archivo
+mkdir -p /etc/otelcol
+mkdir -p /share/otelcol
+
 /usr/bin/otelcol-config > /etc/otelcol/config.yaml
 
-# Arranca el colector
 exec /usr/bin/otelcol --config /etc/otelcol/config.yaml
