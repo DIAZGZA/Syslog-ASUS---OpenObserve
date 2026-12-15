@@ -4,14 +4,12 @@
 # Layers:
 #   1. /etc/otelcol/selfmonitoring.yaml  (static internal pipeline)
 #   2. /tmp/otelcol-generated.yaml       (rendered by otelcol-config)
-#   3. /tmp/otelcol-snmp.yaml            (optional visual SNMP config)
-#   4. /tmp/otelcol-override.yaml        (optional raw YAML, wins last)
+#   3. /tmp/otelcol-override.yaml        (optional raw YAML, wins last)
 # ==============================================================================
 set -euo pipefail
 
 readonly OPTIONS=/data/options.json
 readonly GENERATED=/tmp/otelcol-generated.yaml
-readonly SNMP_CONF=/tmp/otelcol-snmp.yaml
 readonly OVERRIDE=/tmp/otelcol-override.yaml
 readonly GEN_STDERR=/tmp/otelcol-config.stderr
 
@@ -37,80 +35,6 @@ declare -a config_args=(
     --config=/etc/otelcol/selfmonitoring.yaml
     --config="${GENERATED}"
 )
-
-# Visual SNMP configuration layer
-snmp_enabled="$(opt '.snmp.enabled')"
-if [ "${snmp_enabled}" = "true" ]; then
-    snmp_host="$(opt '.snmp.host')"
-    snmp_port="$(opt '.snmp.port')"
-    snmp_community="$(opt '.snmp.community')"
-    snmp_interval="$(opt '.snmp.interval')"
-
-    snmp_port="${snmp_port:-161}"
-    snmp_community="${snmp_community:-public}"
-    snmp_interval="${snmp_interval:-30s}"
-
-    # Detect first configured exporter name inside the exporters block
-    first_exporter="$(awk '/^exporters:/{flag=1;next}/^[a-z]/{flag=0}flag && /^    [a-z]+/{print $1; exit}' "${GENERATED}" | tr -d ':' || true)"
-    first_exporter="${first_exporter:-debug/0}"
-
-    cat <<EOF > "${SNMP_CONF}"
-receivers:
-  snmp:
-    collection_interval: ${snmp_interval}
-    endpoint: udp://${snmp_host}:${snmp_port}
-    version: v2c
-    community: "${snmp_community}"
-    metrics:
-      asus.system.uptime:
-        unit: "1"
-        gauge:
-          value_type: int
-        scalar_oids:
-          - oid: "1.3.6.1.2.1.1.3.0"
-      asus.interface.rx.bytes:
-        unit: "By"
-        sum:
-          aggregation: cumulative
-          monotonic: true
-          value_type: int
-        column_oids:
-          - oid: "1.3.6.1.2.1.2.2.1.10"
-            attributes:
-              - name: interface_name
-                oid: "1.3.6.1.2.1.2.2.1.2"
-      asus.interface.tx.bytes:
-        unit: "By"
-        sum:
-          aggregation: cumulative
-          monotonic: true
-          value_type: int
-        column_oids:
-          - oid: "1.3.6.1.2.1.2.2.1.16"
-            attributes:
-              - name: interface_name
-                oid: "1.3.6.1.2.1.2.2.1.2"
-      asus.interface.status:
-        unit: "1"
-        gauge:
-          value_type: int
-        column_oids:
-          - oid: "1.3.6.1.2.1.2.2.1.8"
-            attributes:
-              - name: interface_name
-                oid: "1.3.6.1.2.1.2.2.1.2"
-
-service:
-  pipelines:
-    metrics/snmp:
-      receivers: [snmp]
-      processors: [memory_limiter, batch]
-      exporters: [${first_exporter}]
-EOF
-
-    config_args+=(--config="${SNMP_CONF}")
-    bashio::log.info "Enabled visual SNMP receiver targeting ${snmp_host}:${snmp_port} -> ${first_exporter}"
-fi
 
 extra_config="$(opt '.extra_config')"
 if [ -n "${extra_config}" ]; then

@@ -1,66 +1,85 @@
 <p align="center">
-  <img src="logo.png" alt="Logo" width="400">
+  <img src="https://raw.githubusercontent.com/DIAZGZA/Syslog-ASUS---OpenObserve/main/otelcol/icon.png" alt="Icono de OpenTelemetry Collector" width="96">
+</p>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/DIAZGZA/Syslog-ASUS---OpenObserve/main/otelcol/logo.png" alt="Logo de OpenTelemetry Collector" width="126">
 </p>
 
-# Complemento OpenTelemetry Collector para Home Assistant
+<p align="center">
+  <img src="https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fraw.githubusercontent.com%2FDIAZGZA%2FSyslog-ASUS---OpenObserve%2Fmain%2Fotelcol%2Fconfig.yaml&query=%24.version&label=versi%C3%B3n&color=41BDF5" alt="Versión">
+  <img src="https://img.shields.io/badge/amd64-s%C3%AD-success" alt="amd64">
+  <img src="https://img.shields.io/badge/aarch64-s%C3%AD-success" alt="aarch64">
+</p>
 
-[![Añadir repositorio a Home Assistant](https://home-assistant.io)](https://home-assistant.io)
+# 📡 OpenTelemetry Collector para Home Assistant
 
-Complemento personalizado de **OpenTelemetry Collector** compilado con soporte nativo para **MQTT**, **SNMP (v2c)** y **OTLP**, diseñado para recolectar métricas, registros y trazas de Home Assistant y routers ASUS y enviarlos a **OpenObserve Enterprise**.
+Recoge datos de tu **router**, tu **switch** y tu broker **MQTT**, y los envía a **OpenObserve** u otros destinos.
 
----
+## ✨ Qué ofrece
 
-## Resumen de Funcionamiento
-
-Este complemento construye su propia distribución de OpenTelemetry mediante *OpenTelemetry Collector Builder (OCB)*, combinando receptores oficiales con un módulo local para MQTT:
-
-1. **Receptor MQTT (`mqttreceiver`):** Escucha temas del broker (como `core-mosquitto`) y convierte cargas JSON, números o booleanos en métricas o registros.
-2. **Receptor SNMP (`snmpreceiver`):** Consulta periódicamente mediante SNMP v2c (puerto UDP 161) el tiempo encendido, estado de puertos y tráfico de entrada/salida de routers ASUS o switches.
-3. **Receptores OTLP y Prometheus:** Recibe telemetría directa por gRPC (`4317/tcp`), HTTP (`4318/tcp`) y métricas *scrape*.
-4. **Arquitectura por capas:** Al iniciar, fusiona en orden la autocomprobación interna, la configuración visual (MQTT, SNMP y exportadores) y el bloque opcional `extra_config`. Los cambios se aplican tras pulsar **Guardar** y **Reiniciar**.
-
----
-
-## Instalación en Home Assistant
-
-1. Abre **Ajustes -> Complementos -> Tienda de complementos**.
-2. Pulsa el menú superior derecho (**⋮**) -> **Repositorios** y añade:
-   ```text
-   https://github.com/DIAZGZA/Syslog-ASUS---OpenObserve
-   ```
-3. Busca **OpenTelemetry Collector** e instálalo (compila localmente para `amd64` y `aarch64`, por lo que el primer arranque tardará unos minutos).
+- 🔌 **SNMP v2c** con perfiles ya preparados para routers ASUS y switches TP-Link con PoE
+- 🧩 **Varios equipos** a la vez, cada uno con su nombre
+- 🏠 **MQTT** convertido en métricas o en logs
+- 📥 **OTLP** por gRPC (`4317`) y HTTP (`4318`)
+- 📤 Salida hacia OpenObserve, Prometheus, ClickHouse o un archivo
+- 🖱️ Todo se configura desde la interfaz
 
 ---
 
-## Conexión con OpenObserve Enterprise
+## 🚀 Instalación
 
-Para enviar las métricas y logs recogidos hacia tu complemento **OpenObserve Enterprise** dentro de Home Assistant:
+<p align="center">
+  <a href="https://my.home-assistant.io/redirect/supervisor_addon/?addon=3731c70d_otelcol&repository_url=https%3A%2F%2Fgithub.com%2FDIAZGZA%2FSyslog-ASUS---OpenObserve"><img src="https://my.home-assistant.io/badges/supervisor_addon.svg" alt="Instalar OpenTelemetry Collector en Home Assistant" width="230"></a>
+</p>
 
-1. Entra en la web de **OpenObserve Enterprise** (`http://IP_HA:5080/web/`).
-2. Ve a **Data sources -> Custom -> OpenTelemetry (OTLP)** y copia la cabecera `Authorization` (`Basic ...`).
-3. En Home Assistant, abre **OpenTelemetry Collector -> Configuración -> ⋮ (Editar en YAML)** y configura el exportador `otlphttp`:
+1. 🖱️ Pulsa el botón. Se abre **OpenTelemetry Collector** en tu Home Assistant y, si falta el repositorio, te propone añadirlo.
+2. ⬇️ Pulsa **Instalar**. 🕐 La primera vez tarda varios minutos, porque se compila en tu equipo.
+3. ⚙️ Rellena la pestaña **Configuración** y pulsa **Guardar**.
+4. ▶️ En **Información**, pulsa **Iniciar**.
 
-```yaml
-exporters:
-  - type: otlphttp
-    endpoint: "http://local-openobserve:5080/api/default"
-    headers:
-      - "Authorization=Basic TU_TOKEN_BASE64"
+<details>
+<summary>🔧 ¿El botón no funciona? Instalación manual</summary>
+
+1. Ve a **Ajustes → Aplicaciones → Instalar aplicación**. En versiones antiguas: **Ajustes → Complementos → Tienda de complementos**.
+2. Abre **⋮ → Repositorios** y añade:
+
+```text
+https://github.com/DIAZGZA/Syslog-ASUS---OpenObserve
 ```
 
-4. *(Opcional)* Activa `snmp.enabled: true` indicando la IP de tu router (`192.168.1.1`) y comunidad (`public`), guarda y reinicia.
+3. Busca **OpenTelemetry Collector** en la tienda e instálala.
+
+</details>
 
 ---
 
-## Seguridad y Arquitectura
+## ⚡ Ejemplo rápido
 
-* **Confinamiento AppArmor:** Ejecuta un perfil `apparmor.txt` dedicado que restringe los permisos del colector en el sistema anfitrión.
-* **Plataformas soportadas:** `amd64` y `aarch64` (64 bits).
-* **Documentación completa:** Consulta [`otelcol/DOCS.md`](otelcol/DOCS.md) para ver ejemplos de pipelines duales y OIDs avanzados.
+Router y switch hacia OpenObserve. En **Configuración → ⋮ → Editar en YAML**:
+
+```yaml
+snmp_devices:
+  - name: router-asus
+    host: 192.168.1.1
+    community: TU_COMUNIDAD
+    profile: asus
+  - name: switch-tplink
+    host: 192.168.1.2
+    community: TU_COMUNIDAD
+    profile: tplink_poe
+exporters:
+  - type: otlphttp
+    endpoint: http://IP_DE_HOME_ASSISTANT:5080/api/default
+    headers:
+      - Authorization=Basic TU_TOKEN
+```
 
 ---
 
-## Créditos y Licencia
+## 📖 Documentación completa
 
-* Basado en el proyecto original de **Jordan Simonovski** (`jordan-simonovski/ha-otelcol`), adaptado e integrado en el ecosistema de observabilidad de **DIAZGZA** (`Syslog-ASUS---OpenObserve`) con soporte visual para SNMP y exportación directa a OpenObserve.
-* Distribuido bajo licencia **Apache-2.0**.
+Está en la pestaña **Documentación** de la aplicación y en [DOCS.md](https://github.com/DIAZGZA/Syslog-ASUS---OpenObserve/blob/main/otelcol/DOCS.md).
+
+## 📄 Créditos y licencia
+
+Basado en [jordan-simonovski/ha-otelcol](https://github.com/jordan-simonovski/ha-otelcol). Licencia **Apache-2.0**.

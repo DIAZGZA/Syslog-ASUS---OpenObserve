@@ -39,8 +39,8 @@ SELECT
   _timestamp,
   ident AS servicio,
   CASE 
-    WHEN message LIKE '%ASSOC%' THEN 'Conexión Wi-Fi'
-    WHEN message LIKE '%DISASSOC%' OR message LIKE '%DEAUTH%' THEN 'Desconexión Wi-Fi'
+    WHEN message ILIKE '%DISASSOC%' OR message ILIKE '%DEAUTH%' THEN 'Desconexión Wi-Fi'
+    WHEN message ILIKE '%ASSOC%' THEN 'Conexión Wi-Fi'
     WHEN message LIKE '%DHCPACK%' THEN 'IP Asignada (DHCP)'
     ELSE 'Otro'
   END AS evento,
@@ -48,9 +48,9 @@ SELECT
 FROM "asus_router"
 WHERE ident IN ('wlceventd', 'dnsmasq', 'dnsmasq-dhcp')
   AND (
-    message LIKE '%ASSOC%' 
-    OR message LIKE '%DISASSOC%' 
-    OR message LIKE '%DEAUTH%' 
+    message ILIKE '%ASSOC%' 
+    OR message ILIKE '%DISASSOC%' 
+    OR message ILIKE '%DEAUTH%' 
     OR message LIKE '%DHCPACK%'
   )
 ORDER BY _timestamp DESC
@@ -61,25 +61,27 @@ ORDER BY _timestamp DESC
 Para convertir el mensaje de texto plano del router en columnas estructuradas (`mac`, `ip`, `dispositivo`, `tipo_evento`), crea una función **VRL** en OpenObserve (**Pipelines -> Funciones**) y asóciala a tu stream:
 
 ```coffee
-# Extraer dirección MAC
-.mac = parse_regex(.message, r'(?P<mac>([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2})').mac ?? null
+msg = string(.message) ?? ""
 
-# Extraer dirección IP local
-.ip = parse_regex(.message, r'(?P<ip>[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3})').ip ?? null
+# 🔎 Dirección MAC
+m, err = parse_regex(msg, r'(?P<mac>(?:[0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2})')
+if err == null { .mac = m.mac }
 
-# Extraer nombre del dispositivo en asignaciones DHCP
-dhcp_info = parse_regex(.message, r'DHCPACK\([^)]+\)\s+[0-9.]+\s+[0-9a-fA-F:]+\s+(?P<nombre\(>\S+\))') ?? {}
-if exists(dhcp_info.nombre) {
-    .dispositivo = dhcp_info.nombre
-}
+# 🌐 Dirección IP
+i, err = parse_regex(msg, r'(?P<ip>\d{1,3}(?:\.\d{1,3}){3})')
+if err == null { .ip = i.ip }
 
-# Clasificar el evento
-if contains(string!(.message), "DISASSOC") || contains(string!(.message), "DEAUTH") {
-    .tipo_evento = "Desconexion_WiFi"
-} else if contains(string!(.message), "ASSOC") {
-    .tipo_evento = "Conexion_WiFi"
-} else if contains(string!(.message), "DHCPACK") {
-    .tipo_evento = "DHCP_IP"
+# 💻 Nombre del dispositivo (DHCP)
+d, err = parse_regex(msg, r'DHCPACK\([^)]+\) \S+ \S+ (?P<nombre>\S+)')
+if err == null { .dispositivo = d.nombre }
+
+# 🏷️ Tipo de evento
+if contains(msg, "DISASSOC", case_sensitive: false) || contains(msg, "DEAUTH", case_sensitive: false) {
+  .tipo_evento = "Desconexion_WiFi"
+} else if contains(msg, "ASSOC", case_sensitive: false) {
+  .tipo_evento = "Conexion_WiFi"
+} else if contains(msg, "DHCPACK") {
+  .tipo_evento = "DHCP_IP"
 }
 .
 ```

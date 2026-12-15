@@ -10,11 +10,11 @@ import (
 // where "absent" must be distinguished from a zero value so defaults match the
 // previous bash behavior.
 type Options struct {
-	LogLevel    string        `json:"log_level"`
-	Processors  ProcessorsOpt `json:"processors"`
-	MQTT        *MQTTOpt      `json:"mqtt"`
-	SNMP        *SNMPOpt      `json:"snmp"`
-	Exporters   []ExporterOpt `json:"exporters"`
+	LogLevel    string          `json:"log_level"`
+	Processors  ProcessorsOpt   `json:"processors"`
+	MQTT        *MQTTOpt        `json:"mqtt"`
+	SNMPDevices []SNMPDeviceOpt `json:"snmp_devices"`
+	Exporters   []ExporterOpt   `json:"exporters"`
 }
 
 type ProcessorsOpt struct {
@@ -39,12 +39,13 @@ type MQTTOpt struct {
 	Topics   []string `json:"topics"`
 }
 
-type SNMPOpt struct {
-	Enabled   bool   `json:"enabled"`
+type SNMPDeviceOpt struct {
+	Name      string `json:"name"`
 	Host      string `json:"host"`
 	Port      *int   `json:"port"`
 	Community string `json:"community"`
 	Interval  string `json:"interval"`
+	Profile   string `json:"profile"`
 }
 
 type ExporterOpt struct {

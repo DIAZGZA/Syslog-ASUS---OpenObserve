@@ -1,32 +1,27 @@
 ---
 configuration:
+  log_level:
+    name: Nivel de registro
+    description: Nivel de detalle de los mensajes del complemento (por defecto info).
+  processors:
+    name: Procesadores
+    description: >-
+      Ajustes del procesador batch: tiempo máximo de espera (timeout) y tamaño de
+      los lotes que se envían a los exportadores.
   mqtt:
     name: Receptor MQTT
     description: >-
       Ingesta mensajes MQTT en el colector. Deja el broker vacío para desactivar
       el receptor MQTT. Configura 'signal' en 'metrics' (por defecto) para convertir
       valores numéricos en métricas, o en 'logs' para guardar mensajes como registros.
-  snmp:
-    name: Receptor SNMP (Router / Switch)
+  snmp_devices:
+    name: Equipos SNMP (routers y switches)
     description: >-
-      Consulta periódicamente métricas de red (tráfico de interfaces, estado de
-      puertos y tiempo encendido) mediante SNMP v2c y las envía al primer exportador.
-    fields:
-      enabled:
-        name: Activar receptor SNMP
-        description: Habilita las consultas periódicas SNMP hacia el dispositivo configurado.
-      host:
-        name: Dirección IP o Host
-        description: Dirección IP del router o switch (ej. 192.168.1.1).
-      port:
-        name: Puerto UDP
-        description: Puerto del agente SNMP en el dispositivo destino (por defecto 161).
-      community:
-        name: Comunidad SNMP
-        description: Cadena de comunidad de lectura SNMP v2c (por defecto public).
-      interval:
-        name: Intervalo de consulta
-        description: Frecuencia con la que se leen las métricas (ej. 30s, 1m).
+      Lista de equipos que se consultan por SNMP v2c. Cada uno lleva nombre, IP
+      (host), puerto, comunidad, intervalo (ej. 30s, 1m) y perfil: 'asus' para
+      tráfico, errores y estado de las interfaces, o 'tplink_poe' para añadir el
+      consumo PoE por puerto. Las métricas se envían a los exportadores de
+      métricas configurados.
   exporters:
     name: Exportadores (Destinos)
     description: >-
@@ -39,6 +34,7 @@ configuration:
       receptor SNMP integrado (snmpreceiver) para routers o switches y sus pipelines.
       Se fusiona al final sobre la configuración generada automáticamente.
 network:
+  13133/tcp: Comprobación de estado (health check)
   4317/tcp: Receptor OTLP gRPC
   4318/tcp: Receptor OTLP HTTP
   8889/tcp: Exportador de métricas Prometheus

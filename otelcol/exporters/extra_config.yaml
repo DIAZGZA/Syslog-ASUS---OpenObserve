@@ -1,11 +1,10 @@
 # Optional OpenTelemetry Collector configuration overlay.
-# Copy this file to /share/otelcol/extra_config.yaml and replace this mapping
-# with top-level receivers, processors, exporters, extensions or service sections.
-{}
+# Copy this file to /share/otelcol/extra_config.yaml and adapt the receivers,
+# processors, exporters, extensions or service sections below.
 receivers:
   snmp/asus:
     collection_interval: 30s
-    endpoint: udp://192.168.0.254:161
+    endpoint: udp://192.168.1.1:161
     version: v2c
     community: ""
     resource_attributes:

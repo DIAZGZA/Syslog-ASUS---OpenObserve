@@ -38,4 +38,9 @@ service:
             exporters: [otlphttp/0]
     telemetry:
         metrics:
-            address: 0.0.0.0:8888
+            readers:
+                - pull:
+                    exporter:
+                        prometheus:
+                            host: 0.0.0.0
+                            port: 8888

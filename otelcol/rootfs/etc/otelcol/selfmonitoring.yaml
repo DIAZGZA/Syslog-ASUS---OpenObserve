@@ -1,6 +1,7 @@
 ---
 # Internal self-monitoring pipeline. Merged first; the generated config and the
-# optional raw override are layered on top of it.
+# optional raw override are layered on top of it. The telemetry endpoint scraped
+# here (:8888) is set by the generated config (service.telemetry.metrics.readers).
 receivers:
   prometheus/internal:
     config:
@@ -22,9 +23,6 @@ extensions:
     endpoint: 0.0.0.0:13133
 
 service:
-  telemetry:
-    metrics:
-      address: 0.0.0.0:8888
   extensions: [health_check]
   pipelines:
     metrics/internal:

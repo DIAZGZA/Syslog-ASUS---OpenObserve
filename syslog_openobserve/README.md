@@ -1,134 +1,69 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/DIAZGZA/Syslog-ASUS---OpenObserve/main/syslog_openobserve/logo.png" alt="Logo" width="400">
+  <img src="https://raw.githubusercontent.com/DIAZGZA/Syslog-ASUS---OpenObserve/main/syslog_openobserve/icon.png" alt="Icono de Syslog ASUS -> OpenObserve" width="96">
+</p>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/DIAZGZA/Syslog-ASUS---OpenObserve/main/syslog_openobserve/logo.png" alt="Logo de Syslog ASUS -> OpenObserve" width="128">
 </p>
 
-# Syslog ASUS -> OpenObserve (Home Assistant Add-on)
+<p align="center">
+  <img src="https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fraw.githubusercontent.com%2FDIAZGZA%2FSyslog-ASUS---OpenObserve%2Fmain%2Fsyslog_openobserve%2Fconfig.yaml&query=%24.version&label=versi%C3%B3n&color=41BDF5" alt="Versión">
+  <img src="https://img.shields.io/badge/amd64-s%C3%AD-success" alt="amd64">
+  <img src="https://img.shields.io/badge/aarch64-s%C3%AD-success" alt="aarch64">
+</p>
 
-Este complemento (Add-on) para **Home Assistant OS** actúa como un puente ligero basado en **Fluent Bit** que recibe los registros del sistema (**Syslog** por UDP o TCP) de routers **ASUS** (compatible con firmware oficial Asuswrt y Asuswrt-Merlin) y los envía estructurados en formato JSON hacia una instancia de **OpenObserve**.
+# 📝 Syslog ASUS → OpenObserve
 
-Ejecuta el contenedor en modo `host_network: true`, lo que permite abrir el puerto de escucha Syslog directamente en la IP de Home Assistant sin problemas de redirección en Docker y configurar todos los parámetros desde la interfaz web del complemento.
+Recibe los **logs de tu router ASUS** y los envía ordenados a **OpenObserve**. Usa **Fluent Bit**, que consume muy poco.
 
----
+## ✨ Qué ofrece
 
-## Características principales
-
-* **Multi-arquitectura:** Compatible con `aarch64` (Raspberry Pi 4/5, Home Assistant Green/Yellow) y `amd64` (Mini PCs, máquinas virtuales).
-* **Parser integrado para ASUS:** Extrae automáticamente prioridad (`pri`), fecha y hora (`time`), servicio o proceso del router (`ident`, como `wlceventd`, `dnsmasq` o `kernel`), PID y mensaje (`message`).
-* **100 % configurable desde la interfaz:** Permite definir puertos, protocolo (UDP/TCP), dirección de OpenObserve, nombre del *Stream* y credenciales sin editar archivos internos.
-
----
-
-## Instalación
-
-### Método 1: Instalación automática mediante repositorio (Recomendado)
-
-1. En Home Assistant, ve a **Ajustes** -> **Complementos** -> **Tienda de complementos**.
-2. Pulsa el menú de tres puntos (`⋮`) en la esquina superior derecha y selecciona **Repositorios**.
-3. Pega la URL de este repositorio y pulsa **Añadir**:
-   ```text
-   https://github.com
-   ```
-4. Cierra la ventana de repositorios, busca **Syslog ASUS -> OpenObserve** en la tienda y pulsa **Instalar**.
-
-### Método 2: Instalación manual (Complemento local)
-
-1. Accede al sistema de archivos de Home Assistant mediante **Studio Code Server**, **File Editor** o **Samba**.
-2. Navega hasta la carpeta raíz `/addons` (al mismo nivel que `/config` y `/share`).
-3. Descarga este repositorio y copia la carpeta completa `syslog_openobserve` dentro de `/addons/` (debe quedar como `/addons/syslog_openobserve/`).
-4. Ve a **Ajustes** -> **Complementos** -> **Tienda de complementos**, pulsa `⋮` -> **Buscar actualizaciones**.
-5. En la sección superior **Complementos locales**, selecciona **Syslog ASUS -> OpenObserve** y pulsa **Instalar**.
+- 📶 Compatible con **Asuswrt** y **Asuswrt-Merlin**
+- 🧰 Compatible con **Scribe / syslog-ng**
+- 🧩 Separa cada mensaje en servicio, PID, equipo y texto
+- 🌐 Escucha por **UDP o TCP** en el puerto que elijas
+- 🖱️ Todo se configura desde la interfaz
 
 ---
 
-## Configuración básica
+## 🚀 Instalación
 
-Antes de iniciar el complemento por primera vez, entra en su pestaña **Configuración** y rellena los siguientes parámetros:
+<p align="center">
+  <a href="https://my.home-assistant.io/redirect/supervisor_addon/?addon=3731c70d_syslog_openobserve&repository_url=https%3A%2F%2Fgithub.com%2FDIAZGZA%2FSyslog-ASUS---OpenObserve"><img src="https://my.home-assistant.io/badges/supervisor_addon.svg" alt="Instalar Syslog ASUS -> OpenObserve en Home Assistant" width="230"></a>
+</p>
 
-| Parámetro | Ejemplo / Por defecto | Descripción |
-| :--- | :--- | :--- |
-| **`parser`** | `asus-syslog` | Nombre del parser definido en `parsers.conf` para interpretar las líneas del router. |
-| **`port`** | `5140` | Puerto local de Home Assistant donde escuchará el servidor Syslog. |
-| **`mode`** | `udp` | Protocolo de transporte (`udp` o `tcp`). Los routers ASUS usan `udp` por defecto. |
-| **`openobserve_host`** | `192.168.50.126` | Dirección IP o dominio de tu servidor OpenObserve. |
-| **`openobserve_port`** | `5080` | Puerto HTTP de OpenObserve. |
-| **`nombre_stream`** | `asus_router` | Nombre del flujo (*Stream*) donde se almacenarán los logs dentro de la organización `default`. |
-| **`http_user`** | `usuario@dominio.com` | Correo electrónico del usuario de OpenObserve con permisos de escritura. |
-| **`http_passwd`** | `••••••••` | Contraseña del usuario de OpenObserve. |
+1. 🖱️ Pulsa el botón. Se abre **Syslog ASUS -> OpenObserve** en tu Home Assistant y, si falta el repositorio, te propone añadirlo.
+2. ⬇️ Pulsa **Instalar**.
+3. ⚙️ Rellena la pestaña **Configuración** y pulsa **Guardar**.
+4. ▶️ En **Información**, pulsa **Iniciar**.
 
-Pulsa **Guardar** y ve a la pestaña **Información** para pulsar **Iniciar**.
+<details>
+<summary>🔧 ¿El botón no funciona? Instalación manual</summary>
 
-### Configuración en el router ASUS
+1. Ve a **Ajustes → Aplicaciones → Instalar aplicación**. En versiones antiguas: **Ajustes → Complementos → Tienda de complementos**.
+2. Abre **⋮ → Repositorios** y añade:
 
-1. Accede al panel de administración de tu router ASUS (ej. `http://192.168.50.1`).
-2. En el menú lateral izquierdo, entra en **Registro del sistema** (*System Log*) -> **Configuración general**.
-3. Configura los siguientes campos:
-   * **Servidor de registro remoto:** La dirección IP de tu servidor Home Assistant.
-   * **Remote Log Server Port:** `5140` (debe coincidir con el parámetro `port` del complemento).
-   * **Default message log level:** `info` o `notice`.
-   * **Log only messages more urgent than:** `info` o `notice` *(evita `alert` o `emerg`, ya que filtrarían la actividad normal de Wi-Fi y DHCP)*.
-4. Pulsa **Aplicar** al final de la página.
-
----
-
-## Guía avanzada de configuración y uso
-
-### 1. Consultas SQL en OpenObserve (Wi-Fi y DHCP)
-
-Una vez que los registros empiecen a entrar en el stream configurado (`asus_router`), puedes filtrar las conexiones y desconexiones de dispositivos activando el modo **SQL** en la pestaña **Registros** (*Logs*) de OpenObserve:
-
-```sql
-SELECT 
-  _timestamp,
-  ident AS servicio,
-  CASE 
-    WHEN message LIKE '%ASSOC%' THEN 'Conexión Wi-Fi'
-    WHEN message LIKE '%DISASSOC%' OR message LIKE '%DEAUTH%' THEN 'Desconexión Wi-Fi'
-    WHEN message LIKE '%DHCPACK%' THEN 'IP Asignada (DHCP)'
-    ELSE 'Otro'
-  END AS evento,
-  message AS detalle
-FROM "asus_router"
-WHERE ident IN ('wlceventd', 'dnsmasq', 'dnsmasq-dhcp')
-  AND (
-    message LIKE '%ASSOC%' 
-    OR message LIKE '%DISASSOC%' 
-    OR message LIKE '%DEAUTH%' 
-    OR message LIKE '%DHCPACK%'
-  )
-ORDER BY _timestamp DESC
+```text
+https://github.com/DIAZGZA/Syslog-ASUS---OpenObserve
 ```
 
-### 2. Extracción automática de IP, MAC y Hostname mediante VRL
+3. Busca **Syslog ASUS -> OpenObserve** en la tienda e instálala.
 
-Para convertir el mensaje de texto plano del router en columnas estructuradas (`mac`, `ip`, `dispositivo`, `tipo_evento`), crea una función **VRL** en OpenObserve (**Pipelines -> Funciones**) y asóciala a tu stream:
+</details>
 
-```coffee
-# Extraer dirección MAC
-.mac = parse_regex(.message, r'(?P<mac>([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2})').mac ?? null
+---
 
-# Extraer dirección IP local
-.ip = parse_regex(.message, r'(?P<ip>[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3})').ip ?? null
+## ⚡ Configuración rápida
 
-# Extraer nombre del dispositivo en asignaciones DHCP
-dhcp_info = parse_regex(.message, r'DHCPACK\([^)]+\)\s+[0-9.]+\s+[0-9a-fA-F:]+\s+(?P<nombre\(>\S+\))') ?? {}
-if exists(dhcp_info.nombre) {
-    .dispositivo = dhcp_info.nombre
-}
+1. ⚙️ En la aplicación, pon la IP de OpenObserve, el nombre del stream y tus credenciales.
+2. 📶 En el router, ve a **Registro del sistema → Configuración general** y escribe la **IP de Home Assistant** y el puerto `5140`.
+3. 🔭 En OpenObserve, abre **Logs** y elige tu stream.
 
-# Clasificar el evento
-if contains(string!(.message), "DISASSOC") || contains(string!(.message), "DEAUTH") {
-    .tipo_evento = "Desconexion_WiFi"
-} else if contains(string!(.message), "ASSOC") {
-    .tipo_evento = "Conexion_WiFi"
-} else if contains(string!(.message), "DHCPACK") {
-    .tipo_evento = "DHCP_IP"
-}
-.
-```
+---
 
-### 3. Personalización del Parser o de la Organización
+## 📖 Documentación completa
 
-* **Cambiar de organización en OpenObserve:** Por defecto, el complemento envía los datos a `/api/default/<nombre_stream>/_json`. Si utilizas una organización distinta a `default`, edita la línea `URI` en el archivo `syslog_openobserve/run.sh`.
-* **Añadir nuevos formatos de Syslog:** Puedes añadir bloques `[PARSER]` adicionales en `syslog_openobserve/parsers.conf` (por ejemplo, `syslog-rfc5424` o parsers personalizados para switches/APs) y seleccionar su nombre en el campo **`parser`** desde la configuración del complemento.
-* **Routers sin selector de puerto:** Si usas un router antiguo que envía obligatoriamente al puerto `514`, cambia el parámetro **`port`** a `514` en la pestaña de configuración del add-on (asegurándote de que ningún otro servicio en Home Assistant esté ocupando ese puerto).
+Está en la pestaña **Documentación** de la aplicación y en [DOCS.md](https://github.com/DIAZGZA/Syslog-ASUS---OpenObserve/blob/main/syslog_openobserve/DOCS.md).
 
+## 🙏 Créditos
+
+Inspirado en [ablyler/ha-addon-fluent-bit](https://github.com/ablyler/ha-addon-fluent-bit), con un parser propio para routers ASUS. Licencia **MIT**.

@@ -1,209 +1,124 @@
 <p align="center">
-  <img src="openobserve/logo.png" alt="OpenObserve & Syslog ASUS para Home Assistant" width="380">
+  <img src="https://raw.githubusercontent.com/DIAZGZA/Syslog-ASUS---OpenObserve/main/openobserve/logo.png" alt="Logo de OpenObserve" width="250">
+  <img src="https://raw.githubusercontent.com/DIAZGZA/Syslog-ASUS---OpenObserve/main/openobserve-enterprise/logo.png" alt="Logo de OpenObserve Enterprise" width="250">
+  <img src="https://raw.githubusercontent.com/DIAZGZA/Syslog-ASUS---OpenObserve/main/otelcol/logo.png" alt="Logo de OpenTelemetry Collector" width="110">
+  <img src="https://raw.githubusercontent.com/DIAZGZA/Syslog-ASUS---OpenObserve/main/syslog_openobserve/logo.png" alt="Logo de Syslog ASUS -> OpenObserve" width="128">
 </p>
 
-# OpenObserve & Syslog ASUS — Repositorio de Complementos para Home Assistant
-
-![amd64](https://img.shields.io/badge/amd64-yes-green)
-![aarch64](https://img.shields.io/badge/aarch64-yes-green)
-
-Este repositorio unifica dos complementos (*Add-ons*) diseñados para trabajar de forma conjunta en **Home Assistant OS** o **Supervised**, permitiendo desplegar tanto el servidor central de observabilidad como el colector de registros específico para routers ASUS:
-
-1. **OpenObserve (`openobserve`):** Plataforma de observabilidad todo en uno para almacenar, consultar mediante SQL y graficar logs, métricas y trazas.
-2. **Syslog ASUS -> OpenObserve (`syslog_openobserve`):** Colector ligero basado en **Fluent Bit** que recibe eventos Syslog (UDP/TCP) desde routers **ASUS** (Asuswrt y Asuswrt-Merlin) y los envía estructurados en formato JSON hacia OpenObserve.
-
----
-
-## Instalación rápida del repositorio
-
+<h1 align="center">🏠 Observabilidad para Home Assistant</h1>
 
 <p align="center">
-  <a href="https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FDIAZGZA%2FSyslog-ASUS---OpenObserve">
-    <img src="https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg" alt="Abrir en Home Assistant">
-  </a>
+  Métricas y logs de tu router, tu switch y tu casa, en un solo panel y sin salir de tu red.
 </p>
-
-
-### Instalación manual
-
-1. En Home Assistant, abre **Ajustes** -> **Complementos** -> **Tienda de complementos**.
-2. Pulsa el menú superior derecho (**⋮**) -> **Repositorios** y añade la URL:
-   ```text
-   https://github.com/DIAZGZA/Syslog-ASUS---OpenObserve
-   ```
-3. Cierra la ventana y verás disponibles ambos complementos en la tienda para instalarlos.
-
----
-
-## 1. Complemento: OpenObserve
-
-Despliega un nodo local de [OpenObserve](https://github.com/openobserve/openobserve) dentro de Home Assistant, integrando sus datos dentro de las copias de seguridad del sistema.
-
-* **Puertos de ingestión:** OTLP/HTTP y panel web en el puerto `5080`; OTLP/gRPC en el puerto `5081`.
-* **Requisitos:** Arquitectura `amd64` o `aarch64` (como Raspberry Pi 4/5 con sistema de 64 bits). Se recomienda asignar al menos 1 GB de RAM disponible, ya que utiliza tablas en memoria.
-* **Limitaciones conocidas:** No utiliza *Ingress* (se accede desde `http://<IP-DE-HA>:5080`) ni cifra el tráfico por TLS de forma nativa.
-* **Más detalles:** Consulta la [documentación interna de OpenObserve](openobserve/DOCS.md).
-
----
-
-
-
-## 2. Complemento: OpenObserve-Enterprise
-
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/DIAZGZA/Syslog-ASUS---OpenObserve/main/openobserve-enterprise/logo.png" alt="Logo" width="400">
+  <img src="https://img.shields.io/badge/Home%20Assistant-aplicaciones-41BDF5?logo=homeassistant&logoColor=white" alt="Home Assistant">
+  <img src="https://img.shields.io/badge/amd64-s%C3%AD-success" alt="amd64">
+  <img src="https://img.shields.io/badge/aarch64-s%C3%AD-success" alt="aarch64">
 </p>
 
+---
 
+## 🚀 Instalación con un clic
 
+<p align="center">
+  <a href="https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FDIAZGZA%2FSyslog-ASUS---OpenObserve"><img src="https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg" alt="Añadir el repositorio a Home Assistant" width="320"></a>
+</p>
 
-## Características de la Edición Enterprise (Nivel Gratuito 50 GB/día)
+El botón añade este repositorio a tu Home Assistant. Después, instala las aplicaciones que necesites:
 
-Además de todas las funciones base de la versión Open Source (SQL, PromQL, dashboards personalizados, alertas y compresión columnar Parquet), esta edición desbloquea las siguientes capacidades avanzadas:
+| | 📦 Aplicación | 🖱️ Instalar |
+| :---: | :--- | :---: |
+| <img src="https://raw.githubusercontent.com/DIAZGZA/Syslog-ASUS---OpenObserve/main/openobserve/icon.png" alt="Icono de OpenObserve" width="64"> | **[OpenObserve](openobserve/README.md)**<br>🔭 Guarda y consulta logs, métricas y trazas.<br>[📖 Documentación](openobserve/DOCS.md) | <a href="https://my.home-assistant.io/redirect/supervisor_addon/?addon=3731c70d_openobserve-community&repository_url=https%3A%2F%2Fgithub.com%2FDIAZGZA%2FSyslog-ASUS---OpenObserve"><img src="https://my.home-assistant.io/badges/supervisor_addon.svg" alt="Instalar OpenObserve en Home Assistant" width="190"></a> |
+| <img src="https://raw.githubusercontent.com/DIAZGZA/Syslog-ASUS---OpenObserve/main/openobserve-enterprise/icon.png" alt="Icono de OpenObserve Enterprise" width="64"> | **[OpenObserve Enterprise](openobserve-enterprise/README.md)**<br>🏢 Lo mismo, con las funciones de la edición Enterprise.<br>[📖 Documentación](openobserve-enterprise/DOCS.md) | <a href="https://my.home-assistant.io/redirect/supervisor_addon/?addon=3731c70d_openobserve-enterprise&repository_url=https%3A%2F%2Fgithub.com%2FDIAZGZA%2FSyslog-ASUS---OpenObserve"><img src="https://my.home-assistant.io/badges/supervisor_addon.svg" alt="Instalar OpenObserve Enterprise en Home Assistant" width="190"></a> |
+| <img src="https://raw.githubusercontent.com/DIAZGZA/Syslog-ASUS---OpenObserve/main/otelcol/icon.png" alt="Icono de OpenTelemetry Collector" width="64"> | **[OpenTelemetry Collector](otelcol/README.md)**<br>📡 Lee equipos por **SNMP**, escucha **MQTT** y recibe **OTLP**.<br>[📖 Documentación](otelcol/DOCS.md) | <a href="https://my.home-assistant.io/redirect/supervisor_addon/?addon=3731c70d_otelcol&repository_url=https%3A%2F%2Fgithub.com%2FDIAZGZA%2FSyslog-ASUS---OpenObserve"><img src="https://my.home-assistant.io/badges/supervisor_addon.svg" alt="Instalar OpenTelemetry Collector en Home Assistant" width="190"></a> |
+| <img src="https://raw.githubusercontent.com/DIAZGZA/Syslog-ASUS---OpenObserve/main/syslog_openobserve/icon.png" alt="Icono de Syslog ASUS -> OpenObserve" width="64"> | **[Syslog ASUS -> OpenObserve](syslog_openobserve/README.md)**<br>📝 Recibe los **logs** de routers ASUS.<br>[📖 Documentación](syslog_openobserve/DOCS.md) | <a href="https://my.home-assistant.io/redirect/supervisor_addon/?addon=3731c70d_syslog_openobserve&repository_url=https%3A%2F%2Fgithub.com%2FDIAZGZA%2FSyslog-ASUS---OpenObserve"><img src="https://my.home-assistant.io/badges/supervisor_addon.svg" alt="Instalar Syslog ASUS -> OpenObserve en Home Assistant" width="190"></a> |
 
-### 1. Inteligencia Artificial y Análisis Avanzado
-* **Detección de Patrones de Logs (*Log Patterns*):** Agrupación automática de mensajes similares y detección de anomalías en tiempo real.
-* **Correlación Automática:** Vinculación directa entre logs, métricas y trazas relacionadas.
-* **Gestión de Incidentes:** Creación y seguimiento estructurado de incidentes a partir de alertas disparadas.
-* **Asistente SRE Agent y Autobot:** Diagnóstico de causa raíz (RCA) asistido por IA sobre tus señales de observabilidad.
+> [!NOTE]
+> Los botones usan [My Home Assistant](https://my.home-assistant.io). Abren la aplicación en tu sistema y solo tienes que confirmar y pulsar **Instalar**. Necesitas **Home Assistant OS** o **Supervised**.
 
-### 2. Rendimiento y Gestión de Datos
-* **Consultas Ultra Rápidas:** Optimizador avanzado de consultas, caché de agregaciones y *TopK Aggregation* (hasta 100 veces más rápido en consultas complejas).
-* **Downsampling Automático de Métricas:** Reducción automática de resolución histórica para conservar métricas a largo plazo ocupando mínimo espacio.
-* **Pipelines Avanzados y Destinos Remotos:** Transformación mediante funciones VRL y reenvío de datos procesados a sistemas externos.
-* **Retención Extendida y Búsqueda Federada:** Gestión flexible de retención de datos y consultas unificadas entre múltiples nodos o clústeres (*Super Cluster*).
+<details>
+<summary>🔧 Instalación manual</summary>
 
-### 3. Seguridad, Control de Acceso y Auditoría
-* **Control de Acceso Basado en Roles (RBAC):** Creación de roles personalizados y permisos granulares por usuario y stream.
-* **Inicio de Sesión Único (SSO):** Integración con proveedores de identidad mediante OIDC, OAuth 2.0, SAML 2.0 y LDAP/AD (Authentik, Keycloak, Google, GitHub, Azure Entra, etc.).
-* **Registros de Auditoría Inmutables (*Audit Trail*):** Trazabilidad completa de todas las acciones, cambios y consultas realizadas en el sistema.
-* **Enmascaramiento de Datos Sensibles (SDR):** Redacción automática de información privada (IPs, tokens, contraseñas o PII) tanto en la ingesta como en las consultas.
-* **Limitación de Tasa (*Rate Limiting*):** Control del flujo de peticiones API para proteger la instancia frente a saturaciones.
+1. Ve a **Ajustes → Aplicaciones → Instalar aplicación**. En versiones antiguas: **Ajustes → Complementos → Tienda de complementos**.
+2. Abre **⋮ → Repositorios** y añade:
 
-## Configuración del Add-on
+```text
+https://github.com/DIAZGZA/Syslog-ASUS---OpenObserve
+```
 
-Antes de iniciar el complemento por primera vez, ve a la pestaña **Configuración** y establece tus credenciales de administrador:
+3. Cierra la ventana y busca las aplicaciones en la tienda.
 
-| Opción | Descripción | Valor por defecto |
+</details>
+
+---
+
+## 🧩 Cómo encaja todo
+
+```mermaid
+flowchart LR
+    R["📶 Router ASUS"] -- "Syslog · UDP 5140" --> S["📝 Syslog ASUS"]
+    R -- "SNMP · UDP 161" --> C["📡 OpenTelemetry Collector"]
+    W["🔌 Switch TP-Link PoE"] -- "SNMP · UDP 161" --> C
+    M["🏠 Broker MQTT"] --> C
+    S -- "Logs" --> O["🔭 OpenObserve"]
+    C -- "Métricas y logs" --> O
+```
+
+| Quiero… | Instala |
+| :--- | :--- |
+| 📝 Ver los **logs** del router ASUS | OpenObserve + Syslog ASUS |
+| 📈 Ver **tráfico, puertos y PoE** de router y switch | OpenObserve + OpenTelemetry Collector |
+| 🏠 Guardar mensajes **MQTT** | OpenObserve + OpenTelemetry Collector |
+
+> [!IMPORTANT]
+> Instala **una sola edición** de OpenObserve: la normal o la Enterprise. Las dos usan los puertos `5080` y `5081`.
+
+---
+
+## ⚡ Puesta en marcha
+
+1. 🔭 **OpenObserve:** pon un correo y una contraseña, inícialo y entra en `http://IP_DE_HOME_ASSISTANT:5080/web/`.
+2. 📝 **Syslog ASUS:** indica la IP de OpenObserve y tus credenciales. Después, apunta el syslog del router a Home Assistant, puerto `5140`.
+3. 📡 **OpenTelemetry Collector:** añade tus equipos en `snmp_devices` y OpenObserve en `exporters`.
+4. 📊 En OpenObserve, mira los logs en **Logs** y las métricas en **Metrics**.
+
+---
+
+## 🔌 Puertos
+
+| Puerto | Aplicación | Uso |
 | :--- | :--- | :--- |
-| `root_email` | Correo electrónico del usuario administrador principal | `""` *(Obligatorio)* |
-| `root_password` | Contraseña de acceso a la interfaz web | `""` *(Obligatorio)* |
-| `retention_days` | Días de retención local de logs y métricas | `30` |
-| `log_level` | Nivel de detalle de los registros internos (`info`, `warn`, `error`, `debug`) | `info` |
-| `telemetry` | Envío de telemetría anónima de uso a OpenObserve | `false` |
-| `env_vars` | Lista opcional de variables de entorno adicionales (`ZO_*`) | `[]` |
+| `5080/tcp` | 🔭 OpenObserve | Web, API y OTLP/HTTP |
+| `5081/tcp` | 🔭 OpenObserve | OTLP/gRPC |
+| `5140/udp` | 📝 Syslog ASUS | Recepción de syslog (configurable) |
+| `4317/tcp` | 📡 Collector | OTLP/gRPC |
+| `4318/tcp` | 📡 Collector | OTLP/HTTP |
+| `8889/tcp` | 📡 Collector | Métricas Prometheus (opcional) |
+| `13133/tcp` | 📡 Collector | Comprobación de estado |
 
 ---
 
-## Puertos y Acceso
+## 🔒 Seguridad
 
-* **Interfaz Web y API HTTP (Ingesta JSON / OTLP / Prometheus):** `5080/tcp`
-  * Acceso web: `http://IP_HOME_ASSISTANT:5080/web/`
-* **Ingesta gRPC (OpenTelemetry):** `5081/tcp`
-
----
-
-## Arquitecturas Soportadas
-
-Este complemento soporta compilación nativa para:
-* **`amd64`** (Mini PCs Intel/AMD, máquinas virtuales x86_64)
-* **`aarch64`** (Raspberry Pi 4/5, Home Assistant Green/Yellow, ODROID)
+- 🚫 No abras estos puertos hacia Internet: el tráfico va **sin cifrar**.
+- 🔑 Usa una comunidad SNMP de **solo lectura** y distinta de `public`.
+- 🙈 No subas a GitHub contraseñas, tokens ni comunidades.
 
 ---
 
-## Aviso de Licencia
+## 🙏 Créditos
 
-El código de empaquetado de este complemento para Home Assistant se distribuye bajo licencia **MIT**. El binario subyacente de **OpenObserve Enterprise** es propiedad de OpenObserve Inc. y se rige por su *End User License Agreement (EULA)*, permitiendo su uso gratuito en entornos autoalojados hasta **50 GB de ingesta diaria**
----
+- 🔭 **OpenObserve:** basado en [Sm0by/ha-addon-openobserve](https://github.com/Sm0by/ha-addon-openobserve).
+- 📝 **Syslog ASUS:** inspirado en [ablyler/ha-addon-fluent-bit](https://github.com/ablyler/ha-addon-fluent-bit).
+- 📡 **OpenTelemetry Collector:** basado en [jordan-simonovski/ha-otelcol](https://github.com/jordan-simonovski/ha-otelcol).
 
+## 📄 Licencia
 
-## 3. Complemento de Home Assistant: OpenTelemetry Collector
+Los archivos de configuración de este repositorio se distribuyen bajo licencia **MIT**, salvo **OpenTelemetry Collector**, que usa **Apache-2.0**. OpenObserve se rige por **AGPL v3** y OpenObserve Enterprise por su propia **EULA**.
 
+Es un proyecto de la comunidad, sin relación con OpenObserve Inc., ASUS, TP-Link ni el proyecto Home Assistant.
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/DIAZGZA/Syslog-ASUS---OpenObserve/main/otelcol/logo.png" alt="Logo" width="400">
-</p>
+## 🆘 Ayuda
 
-
-
-
-Una distribución personalizada de [OpenTelemetry Collector](https://opentelemetry.io) que incluye receptores nativos para **MQTT**, **SNMP (v2c)** y **OTLP**, diseñada para enviar métricas, logs y trazas hacia **OpenObserve Enterprise** u otros destinos. La configuración se gestiona íntegramente desde las opciones del complemento en Home Assistant; los cambios surten efecto tras pulsar **Guardar** y **Reiniciar**.
-
-
-
-## Cómo funciona la configuración
-
-Al arrancar, el complemento transforma tus opciones de la interfaz gráfica en archivos de configuración YAML y los fusiona en cuatro capas ordenadas (la última tiene prioridad sobre las anteriores):
-
-1. `selfmonitoring.yaml` — Pipeline interno estático para autocomprobación (*health check*).
-2. `otelcol-generated.yaml` — Configuración generada automáticamente a partir de tus opciones de **MQTT** y **Exportadores**.
-3. `otelcol-snmp.yaml` — Configuración opcional generada desde el panel visual de **SNMP** (si está activado).
-4. `otelcol-override.yaml` — Tu bloque opcional de **Configuración avanzada (`extra_config`)**, que se fusiona al final y sobrescribe o amplía cualquier ajuste previo.
-
-> **Nota:** Los cambios se aplican al reiniciar el complemento (no hay recarga en caliente). Edita las opciones, pulsa **Guardar** y luego **Reiniciar**.
-
-### 3.1 `snmp` (Receptor SNMP para Routers / Switches)
-
-Consulta periódicamente métricas de red mediante **SNMP v2c** y las envía automáticamente al primer exportador configurado (por ejemplo, `otlphttp/0` hacia OpenObserve).
-
-| Clave | Tipo | Por defecto | Descripción |
-| :--- | :--- | :--- | :--- |
-| `enabled` | bool | `false` | Activa o desactiva las consultas SNMP periódicas. |
-| `host` | string | `"192.168.1.1"` | Dirección IP del router ASUS, switch o dispositivo SNMP. |
-| `port` | int | `161` | Puerto UDP del agente SNMP en el equipo destino. |
-| `community` | password | `"public"` | Cadena de comunidad de lectura SNMP v2c. |
-| `interval` | string | `"30s"` | Intervalo entre consultas (ej. `15s`, `30s`, `1m`). |
-
-#### Métricas recopiladas automáticamente por SNMP:
-Cuando activas `snmp.enabled: true`, el colector extrae y etiqueta por interfaz (`interface_name`) las siguientes métricas:
-* `asus.system.uptime` — Tiempo encendido del dispositivo (en centésimas de segundo).
-* `asus.interface.rx.bytes` — Tráfico acumulado de entrada (Bytes recibidos por puerto/interfaz).
-* `asus.interface.tx.bytes` — Tráfico acumulado de salida (Bytes enviados por puerto/interfaz).
-* `asus.interface.status` — Estado operativo de cada interfaz (`1 = Up`, `2 = Down`).
-
-*(Si deseas añadir OIDs adicionales como CPU, RAM o temperatura, puedes ampliarlos usando el campo `extra_config`).*
-
-
-## Características y limitaciones técnicas
-
-* **Compilación local:** Al instalar o actualizar este complemento, Home Assistant compila localmente el binario `otelcol` en Go incluyendo los componentes oficiales y el receptor MQTT personalizado. La primera instalación puede tardar varios minutos.
-* **Aplicación tras reinicio:** Cualquier cambio en las opciones requiere guardar y reiniciar el complemento.
-* **Arquitecturas soportadas:** `amd64` (x86_64) y `aarch64` (ARM64 / Raspberry Pi).
-
-* 
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/DIAZGZA/Syslog-ASUS---OpenObserve/main/syslog_openobserve/logo.png" alt="Logo" width="400">
-</p>
-
-
-## 4. Complemento: Syslog ASUS -> OpenObserve
-
-Puente basado en Fluent Bit que escucha directamente en la red del host (`host_network: true`) para evitar problemas de redirección UDP en Docker y facilita toda la configuración desde la pestaña gráfica del add-on.
-
-* **Parser integrado:** Extrae automáticamente prioridad, fecha, proceso del router (`wlceventd`, `dnsmasq`, `kernel`), PID y mensaje.
-* **Parámetros configurables:**
-  * `parser`: Nombre del parser en `parsers.conf` (por defecto `asus-syslog`).
-  * `port` y `mode`: Puerto y protocolo de escucha (por defecto `5140` y `udp`).
-  * `openobserve_host` y `openobserve_port`: Dirección IP y puerto de OpenObserve (`5080`).
-  * `nombre_stream`: Nombre de la tabla (*Stream*) destino dentro de la organización `default`.
-  * `http_user` y `http_passwd`: Correo electrónico y contraseña del usuario de OpenObserve.
-* **Ajuste en el router ASUS:** En **Registro del sistema -> Configuración general**, apunta el servidor remoto a la IP de Home Assistant, puerto `5140` y establece el filtro de urgencia en `info` o `notice`.
-* **Guía avanzada (SQL y VRL):** Consulta la [documentación de Syslog ASUS](syslog_openobserve/DOCS.md).
-
----
-
-## Créditos y agradecimientos
-
-Este repositorio integra y adapta proyectos de la comunidad de código abierto:
-
-* **Complemento base de OpenObserve:** Basado en el trabajo original de **Sm0by** ([Sm0by/ha-addon-openobserve](https://github.com/Sm0by/ha-addon-openobserve)).
-* **Base de Fluent Bit para Home Assistant:** Inspirado en el complemento de **ablyler** ([ablyler/ha-addon-fluent-bit](https://github.com/ablyler/ha-addon-fluent-bit)), adaptado y ampliado con `host_network: true`, parser personalizado para routers ASUS y configuración dinámica de *Streams* desde la interfaz.
-
----
-
-## Soporte y Licencia
-
-* **Incidencias y mejoras:** [GitHub Issues](https://github.com).
-* **Licencia:** Los archivos de configuración de este repositorio se distribuyen bajo licencia MIT. El binario incluido de OpenObserve está sujeto a la licencia GNU AGPL v3.
+¿Has encontrado un fallo? Abre una [incidencia en GitHub](https://github.com/DIAZGZA/Syslog-ASUS---OpenObserve/issues). Antes de pegar un registro o una configuración, **borra contraseñas, tokens y comunidades SNMP**.

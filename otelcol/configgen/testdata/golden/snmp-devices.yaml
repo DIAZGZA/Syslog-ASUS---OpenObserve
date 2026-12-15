@@ -1,0 +1,282 @@
+receivers:
+    otlp:
+        protocols:
+            grpc:
+                endpoint: 0.0.0.0:4317
+            http:
+                endpoint: 0.0.0.0:4318
+    snmp/router_asus:
+        collection_interval: 30s
+        endpoint: udp://192.0.2.1:161
+        version: v2c
+        community: a$$b
+        attributes:
+            device:
+                enum: [Router ASUS]
+            interface_name:
+                oid: 1.3.6.1.2.1.2.2.1.2
+        metrics:
+            snmp.interface.rx.bytes:
+                unit: By
+                sum:
+                    aggregation: cumulative
+                    monotonic: true
+                    value_type: int
+                column_oids:
+                    - oid: 1.3.6.1.2.1.31.1.1.1.6
+                      attributes:
+                        - name: device
+                          value: Router ASUS
+                        - name: interface_name
+            snmp.interface.rx.errors:
+                unit: '{errors}'
+                sum:
+                    aggregation: cumulative
+                    monotonic: true
+                    value_type: int
+                column_oids:
+                    - oid: 1.3.6.1.2.1.2.2.1.14
+                      attributes:
+                        - name: device
+                          value: Router ASUS
+                        - name: interface_name
+            snmp.interface.speed:
+                unit: Mbit/s
+                gauge:
+                    value_type: int
+                column_oids:
+                    - oid: 1.3.6.1.2.1.31.1.1.1.15
+                      attributes:
+                        - name: device
+                          value: Router ASUS
+                        - name: interface_name
+            snmp.interface.status:
+                unit: "1"
+                gauge:
+                    value_type: int
+                column_oids:
+                    - oid: 1.3.6.1.2.1.2.2.1.8
+                      attributes:
+                        - name: device
+                          value: Router ASUS
+                        - name: interface_name
+            snmp.interface.tx.bytes:
+                unit: By
+                sum:
+                    aggregation: cumulative
+                    monotonic: true
+                    value_type: int
+                column_oids:
+                    - oid: 1.3.6.1.2.1.31.1.1.1.10
+                      attributes:
+                        - name: device
+                          value: Router ASUS
+                        - name: interface_name
+            snmp.interface.tx.errors:
+                unit: '{errors}'
+                sum:
+                    aggregation: cumulative
+                    monotonic: true
+                    value_type: int
+                column_oids:
+                    - oid: 1.3.6.1.2.1.2.2.1.20
+                      attributes:
+                        - name: device
+                          value: Router ASUS
+                        - name: interface_name
+            snmp.system.uptime:
+                unit: cs
+                gauge:
+                    value_type: int
+                scalar_oids:
+                    - oid: 1.3.6.1.2.1.1.3.0
+                      attributes:
+                        - name: device
+                          value: Router ASUS
+    snmp/switch-tplink:
+        collection_interval: 1m
+        endpoint: udp://192.0.2.2:1161
+        version: v2c
+        community: test
+        attributes:
+            device:
+                enum: [switch-tplink]
+            interface_name:
+                oid: 1.3.6.1.2.1.2.2.1.2
+            poe_port:
+                oid: 1.3.6.1.4.1.11863.6.56.1.1.2.1.1.1
+        metrics:
+            snmp.interface.rx.bytes:
+                unit: By
+                sum:
+                    aggregation: cumulative
+                    monotonic: true
+                    value_type: int
+                column_oids:
+                    - oid: 1.3.6.1.2.1.31.1.1.1.6
+                      attributes:
+                        - name: device
+                          value: switch-tplink
+                        - name: interface_name
+            snmp.interface.rx.errors:
+                unit: '{errors}'
+                sum:
+                    aggregation: cumulative
+                    monotonic: true
+                    value_type: int
+                column_oids:
+                    - oid: 1.3.6.1.2.1.2.2.1.14
+                      attributes:
+                        - name: device
+                          value: switch-tplink
+                        - name: interface_name
+            snmp.interface.speed:
+                unit: Mbit/s
+                gauge:
+                    value_type: int
+                column_oids:
+                    - oid: 1.3.6.1.2.1.31.1.1.1.15
+                      attributes:
+                        - name: device
+                          value: switch-tplink
+                        - name: interface_name
+            snmp.interface.status:
+                unit: "1"
+                gauge:
+                    value_type: int
+                column_oids:
+                    - oid: 1.3.6.1.2.1.2.2.1.8
+                      attributes:
+                        - name: device
+                          value: switch-tplink
+                        - name: interface_name
+            snmp.interface.tx.bytes:
+                unit: By
+                sum:
+                    aggregation: cumulative
+                    monotonic: true
+                    value_type: int
+                column_oids:
+                    - oid: 1.3.6.1.2.1.31.1.1.1.10
+                      attributes:
+                        - name: device
+                          value: switch-tplink
+                        - name: interface_name
+            snmp.interface.tx.errors:
+                unit: '{errors}'
+                sum:
+                    aggregation: cumulative
+                    monotonic: true
+                    value_type: int
+                column_oids:
+                    - oid: 1.3.6.1.2.1.2.2.1.20
+                      attributes:
+                        - name: device
+                          value: switch-tplink
+                        - name: interface_name
+            snmp.poe.consumption:
+                unit: 0.1W
+                gauge:
+                    value_type: int
+                scalar_oids:
+                    - oid: 1.3.6.1.4.1.11863.6.56.1.1.1.3.0
+                      attributes:
+                        - name: device
+                          value: switch-tplink
+            snmp.poe.port.current:
+                unit: mA
+                gauge:
+                    value_type: int
+                column_oids:
+                    - oid: 1.3.6.1.4.1.11863.6.56.1.1.2.1.1.8
+                      attributes:
+                        - name: device
+                          value: switch-tplink
+                        - name: poe_port
+            snmp.poe.port.power:
+                unit: 0.1W
+                gauge:
+                    value_type: int
+                column_oids:
+                    - oid: 1.3.6.1.4.1.11863.6.56.1.1.2.1.1.7
+                      attributes:
+                        - name: device
+                          value: switch-tplink
+                        - name: poe_port
+            snmp.poe.port.status:
+                unit: "1"
+                gauge:
+                    value_type: int
+                column_oids:
+                    - oid: 1.3.6.1.4.1.11863.6.56.1.1.2.1.1.11
+                      attributes:
+                        - name: device
+                          value: switch-tplink
+                        - name: poe_port
+            snmp.poe.port.voltage:
+                unit: 0.1V
+                gauge:
+                    value_type: int
+                column_oids:
+                    - oid: 1.3.6.1.4.1.11863.6.56.1.1.2.1.1.9
+                      attributes:
+                        - name: device
+                          value: switch-tplink
+                        - name: poe_port
+            snmp.poe.remaining:
+                unit: 0.1W
+                gauge:
+                    value_type: int
+                scalar_oids:
+                    - oid: 1.3.6.1.4.1.11863.6.56.1.1.1.4.0
+                      attributes:
+                        - name: device
+                          value: switch-tplink
+            snmp.system.uptime:
+                unit: cs
+                gauge:
+                    value_type: int
+                scalar_oids:
+                    - oid: 1.3.6.1.2.1.1.3.0
+                      attributes:
+                        - name: device
+                          value: switch-tplink
+processors:
+    batch: {}
+    memory_limiter:
+        check_interval: 5s
+        limit_percentage: 80
+        spike_limit_percentage: 25
+exporters:
+    debug/0:
+        verbosity: basic
+extensions:
+    health_check:
+        endpoint: 0.0.0.0:13133
+    pprof:
+        endpoint: 127.0.0.1:1777
+    zpages:
+        endpoint: 127.0.0.1:55679
+service:
+    extensions: [health_check, pprof, zpages]
+    pipelines:
+        logs:
+            receivers: [otlp]
+            processors: [memory_limiter, batch]
+            exporters: [debug/0]
+        metrics:
+            receivers: [otlp, snmp/router_asus, snmp/switch-tplink]
+            processors: [memory_limiter, batch]
+            exporters: [debug/0]
+        traces:
+            receivers: [otlp]
+            processors: [memory_limiter, batch]
+            exporters: [debug/0]
+    telemetry:
+        metrics:
+            readers:
+                - pull:
+                    exporter:
+                        prometheus:
+                            host: 0.0.0.0
+                            port: 8888

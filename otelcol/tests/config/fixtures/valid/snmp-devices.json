@@ -1,0 +1,30 @@
+{
+  "log_level": "info",
+  "mqtt": {
+    "broker": ""
+  },
+  "snmp_devices": [
+    {
+      "name": "Router ASUS",
+      "host": "192.0.2.1",
+      "community": "a$b"
+    },
+    {
+      "name": "switch-tplink",
+      "host": "192.0.2.2",
+      "port": 1161,
+      "community": "test",
+      "interval": "1m",
+      "profile": "tplink_poe"
+    },
+    {
+      "name": "sin-ip",
+      "host": ""
+    }
+  ],
+  "exporters": [
+    {
+      "type": "debug"
+    }
+  ]
+}

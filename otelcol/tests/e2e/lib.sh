@@ -68,12 +68,9 @@ build_image() {
         return 0
     fi
     log "otelcol:e2e not found; building it"
-    local otelcol_dir base
+    local otelcol_dir
     otelcol_dir="$(cd ../.. && pwd)"
-    base="$(grep -E '^\s+amd64:' "${otelcol_dir}/build.yaml" | sed -E 's/.*"(.*)".*/\1/')"
-    [ -n "${base}" ] || fail "could not read amd64 build_from from build.yaml"
     docker build \
-        --build-arg "BUILD_FROM=${base}" \
         --build-arg "BUILD_ARCH=amd64" \
         -t otelcol:e2e "${otelcol_dir}"
 }

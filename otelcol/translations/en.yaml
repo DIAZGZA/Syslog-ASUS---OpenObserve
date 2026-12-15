@@ -1,32 +1,26 @@
 ---
 configuration:
+  log_level:
+    name: Log level
+    description: Verbosity of the add-on log messages (default is info).
+  processors:
+    name: Processors
+    description: >-
+      Batch processor settings: maximum wait time (timeout) and size of the
+      batches sent to the exporters.
   mqtt:
     name: MQTT receiver
     description: >-
       Ingest MQTT messages into the collector. Leave the broker empty to disable
       the MQTT receiver. Set 'signal' to 'metrics' (default) to decode numeric
       payloads into gauges, or 'logs' to store raw messages as log records.
-  snmp:
-    name: SNMP Receiver (Router / Switch)
+  snmp_devices:
+    name: SNMP devices (routers and switches)
     description: >-
-      Periodically polls network metrics (interface traffic, port status, and
-      uptime) via SNMP v2c and forwards them to the first configured exporter.
-    fields:
-      enabled:
-        name: Enable SNMP receiver
-        description: Activates periodic SNMP polling for the configured host.
-      host:
-        name: Host / IP Address
-        description: IP address or hostname of the router or switch (e.g. 192.168.1.1).
-      port:
-        name: UDP Port
-        description: SNMP agent port on the target device (default is 161).
-      community:
-        name: Community string
-        description: SNMP v2c read community string (default is public).
-      interval:
-        name: Collection interval
-        description: How often to poll the device (e.g. 30s, 1m).
+      Devices polled over SNMP v2c. Each one has a name, IP address (host), port,
+      community, interval (e.g. 30s, 1m) and profile: 'asus' for interface
+      traffic, errors and status, or 'tplink_poe' to add per-port PoE usage.
+      Metrics are sent to the configured metrics exporters.
   exporters:
     name: Exporters
     description: >-
@@ -39,6 +33,7 @@ configuration:
       OIDs, extra SNMP targets, or custom pipelines. It is deep-merged last,
       extending or overriding the generated config.
 network:
+  13133/tcp: Health check endpoint
   4317/tcp: OTLP gRPC receiver
   4318/tcp: OTLP HTTP receiver
   8889/tcp: Prometheus metrics exporter

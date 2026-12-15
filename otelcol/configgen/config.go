@@ -10,9 +10,6 @@ const (
 	defaultMQTTClientID   = "otelcol-ha"
 	defaultFileExportPath = "/share/otelcol/telemetry.json"
 	defaultPromEndpoint   = "0.0.0.0:8889"
-	defaultSNMPPort       = 161
-	defaultSNMPCommunity  = "public"
-	defaultSNMPInterval   = "30s"
 )
 
 // Config is the generated middle layer.
@@ -83,11 +80,6 @@ type mqttReceiver struct {
 	Username string   `yaml:"username,omitempty"`
 	Password string   `yaml:"password,omitempty"`
 	Topics   []string `yaml:"topics"`
-}
-
-type snmpReceiver struct {
-	Endpoint           string `yaml:"endpoint"`
-	CollectionInterval string `yaml:"collection_interval,omitempty"`
 }
 
 type memoryLimiter struct {
@@ -179,34 +171,11 @@ func buildConfig(o *Options) (*Config, []string) {
 		warnings = append(warnings, "MQTT receiver disabled (no broker configured)")
 	}
 
-	snmpEnabled := false
-	if o.SNMP != nil && o.SNMP.Enabled {
-		snmpEnabled = true
-		s := o.SNMP
-		host := s.Host
-		if host == "" {
-			host = "192.168.1.1"
-		}
-		port := defaultSNMPPort
-		if s.Port != nil && *s.Port > 0 {
-			port = *s.Port
-		}
-		community := s.Community
-		if community == "" {
-			community = defaultSNMPCommunity
-		}
-		interval := s.Interval
-		if interval == "" {
-			interval = defaultSNMPInterval
-		}
-		receivers["snmp"] = snmpReceiver{
-			Endpoint:           fmt.Sprintf("udp://%s:%d", host, port),
-			CollectionInterval: interval,
-		}
-		warnings = append(warnings, fmt.Sprintf("SNMP receiver enabled for %s:%d (community=%s)", host, port, community))
-	} else {
-		warnings = append(warnings, "SNMP receiver disabled")
+	snmpReceivers, snmpNames, snmpWarnings := buildSNMP(o.SNMPDevices)
+	for name, r := range snmpReceivers {
+		receivers[name] = r
 	}
+	warnings = append(warnings, snmpWarnings...)
 
 	processors := map[string]any{
 		"memory_limiter": memoryLimiter{
@@ -318,9 +287,7 @@ func buildConfig(o *Options) (*Config, []string) {
 		if mqttEnabled && mqttSignal == "metrics" {
 			metricsReceivers = append(metricsReceivers, "mqtt")
 		}
-		if snmpEnabled {
-			metricsReceivers = append(metricsReceivers, "snmp")
-		}
+		metricsReceivers = append(metricsReceivers, snmpNames...)
 		pipelines["metrics"] = Pipeline{
 			Receivers:  metricsReceivers,
 			Processors: []string{"memory_limiter", "batch"},
